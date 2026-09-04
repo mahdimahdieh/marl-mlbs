@@ -38,7 +38,6 @@ def bootstrap_environment(config_path: str, graph_path: str):
         manager.register_vbs(vbs)
     manager.assign_home_branches(
         num_branches=3)  # hardcoded, bind to config["graph_settings"] if branch count becomes configurable
-    manager.assign_identity_indices()
 
     for f_cfg in config["fbs_agents"]:
         fbs = FlyingBaseStation(
@@ -49,6 +48,12 @@ def bootstrap_environment(config_path: str, graph_path: str):
             maximum_distance=f_cfg["maximum_distance"],
         )
         manager.register_fbs(fbs)
+
+    # Identity slots must be assigned only after both registries are complete.
+    # Assigning them before FBS registration leaves every FBS at the dataclass
+    # default (identity_index=0), making their one-hot identity observations
+    # indistinguishable under the shared FBS policy.
+    manager.assign_identity_indices()
 
     sim_adapter = PyWiSimAdapter(
         num_users=config["env_settings"]["num_users"],

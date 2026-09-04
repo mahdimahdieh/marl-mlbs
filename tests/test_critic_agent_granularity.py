@@ -24,6 +24,34 @@ import main as main_module
 GRAPH_PATH = os.path.join(os.path.dirname(__file__), "..", "config", "graph_map.json")
 
 
+def test_bootstrap_assigns_distinct_fbs_identity_indices(tmp_path):
+    """All FBS agents must receive injective identity slots after bootstrap."""
+    config = {
+        "env_settings": {"max_cycles": 3, "num_users": 10, "termination_goal": 0.9},
+        "graph_settings": {"center_node_id": 0, "max_slots_per_branch": 10},
+        "vbs_agents": [
+            {"id": 0, "capacity": 10, "coverage_radius": 15.0},
+            {"id": 1, "capacity": 10, "coverage_radius": 15.0},
+        ],
+        "fbs_agents": [
+            {"id": 2, "host_vbs_id": 0, "capacity": 10,
+             "coverage_radius": 20.0, "maximum_distance": 15.0},
+            {"id": 3, "host_vbs_id": 1, "capacity": 10,
+             "coverage_radius": 20.0, "maximum_distance": 15.0},
+        ],
+        "hyperparameters": {"overlap_penalty_weight": 0.2},
+    }
+    config_path = tmp_path / "identity_config.json"
+    config_path.write_text(json.dumps(config))
+
+    env_config, _, _ = main_module.bootstrap_environment(
+        str(config_path), GRAPH_PATH
+    )
+    manager = env_config["agent_manager"]
+
+    assert [f.identity_index for f in manager.fbs_registry.values()] == [0, 1]
+
+
 def test_critic_forward_shapes_are_per_agent():
     n_vbs, n_fbs, vbs_dim, fbs_dim, extra_dim = 3, 2, 13, 16, 5
     critic = CentralizedCritic(vbs_dim, fbs_dim, extra_dim)
