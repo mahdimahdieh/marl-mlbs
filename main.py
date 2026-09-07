@@ -125,11 +125,59 @@ def _save_models(ppo: "HeterogeneousPPOManager", save_dir: str, episode: int) ->
     print(f"Checkpoint saved {save_dir}/*.pt  [ep {episode}]")
 
 
+def _save_best_models(ppo: "HeterogeneousPPOManager", save_dir: str,
+                      episode: int, validation_coverage: float) -> None:
+    """Persist the validation-selected policy separately from the last model."""
+    torch.save(ppo.vbs_actor.state_dict(), os.path.join(save_dir, "best_vbs_actor.pt"))
+    torch.save(ppo.fbs_actor.state_dict(), os.path.join(save_dir, "best_fbs_actor.pt"))
+    torch.save(ppo.critic.state_dict(), os.path.join(save_dir, "best_critic.pt"))
+    with open(os.path.join(save_dir, "best_checkpoint.json"), "w") as f:
+        json.dump({"episode": episode, "validation_coverage": validation_coverage}, f, indent=2)
+    print(f"New best checkpoint [ep {episode}] validation={validation_coverage:.2%}")
+
+
 def _dump_metrics_history(save_dir: str, metrics_history: List[Dict[str, float]]) -> None:
     """A/B harness artifact: per-episode metrics so tools/ab_compare.py can
     diff two runs without TensorBoard."""
     with open(os.path.join(save_dir, "metrics_history.json"), "w") as f:
         json.dump(metrics_history, f)
+
+
+def _evaluate_deterministic_coverage(env: CoverageParallelEnv,
+                                     ppo: HeterogeneousPPOManager,
+                                     seed_start: int, episodes: int,
+                                     fixed_seed: bool = False) -> float:
+    """Checkpoint validation using deterministic actors on a dedicated env."""
+    coverages = []
+    for index in range(episodes):
+        seed = seed_start if fixed_seed else seed_start + index
+        obs_dict, infos_dict = env.reset(seed=seed)
+        while env.agents:
+            actions = {}
+            for agent_id in env.agents:
+                if "vbs" not in agent_id:
+                    continue
+                obs = torch.tensor(obs_dict[agent_id], dtype=torch.float32)
+                mask = torch.tensor(infos_dict[agent_id]["action_mask"], dtype=torch.float32)
+                actions[agent_id] = ppo.get_deterministic_action(obs, "vbs", action_mask=mask)
+            for agent_id in env.agents:
+                if "fbs" not in agent_id:
+                    continue
+                host_id = env.agent_manager.fbs_registry[env._get_raw_id(agent_id)].host_vbs_id
+                next_x, next_y = env.preview_vbs_world_coords(
+                    f"vbs_{host_id}", actions[f"vbs_{host_id}"])
+                obs = torch.tensor(
+                    env.augment_fbs_obs(obs_dict[agent_id], next_x, next_y),
+                    dtype=torch.float32,
+                )
+                mask = torch.tensor(infos_dict[agent_id]["action_mask"], dtype=torch.float32)
+                actions[agent_id] = ppo.get_deterministic_action(obs, "fbs", action_mask=mask)
+            obs_dict, _, terminations, truncations, infos_dict = env.step(actions)
+            if ((terminations and all(terminations.values()))
+                    or (truncations and all(truncations.values()))):
+                break
+        coverages.append(float(env.last_true_coverage))
+    return float(np.mean(coverages)) if coverages else 0.0
 
 
 def main():
@@ -145,12 +193,29 @@ def main():
                         help="seed for full reproducibility / overfitting baseline.")
     parser.add_argument("--overfit", action="store_true",
                         help="freeze the spatial distribution")
+    parser.add_argument("--validation-seed-start", type=int, default=8000)
+    parser.add_argument("--validation-episodes", type=int, default=20)
+    parser.add_argument("--validation-every", type=int, default=100)
+    parser.add_argument("--early-stop-min-episodes", type=int, default=750)
+    parser.add_argument("--early-stop-patience", type=int, default=4,
+                        help="Validation checks without a material improvement before stopping.")
+    parser.add_argument("--early-stop-min-delta", type=float, default=0.002,
+                        help="Minimum absolute validation-coverage gain (default: 0.2 percentage point).")
+    parser.add_argument("--no-early-stopping", action="store_true")
     args = parser.parse_args()
+    if args.validation_episodes < 1 or args.validation_every < 1:
+        raise SystemExit("--validation-episodes and --validation-every must be >= 1")
+    if args.early_stop_min_episodes < 1 or args.early_stop_patience < 1:
+        raise SystemExit("early-stopping episode and patience values must be >= 1")
+    if args.early_stop_min_delta < 0.0:
+        raise SystemExit("--early-stop-min-delta must be non-negative")
 
     lock_determinism(args.seed)
 
     env_config, hp, raw_config = bootstrap_environment(args.config, args.graph)
     env = CoverageParallelEnv(env_config)
+    validation_env_config, _, _ = bootstrap_environment(args.config, args.graph)
+    validation_env = CoverageParallelEnv(validation_env_config)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"Booting Training Loop on: {device.upper()}")
@@ -197,9 +262,23 @@ def main():
     coverage_window = deque(maxlen=100)
     solve_window = deque(maxlen=100)  # 1.0 if the episode reached the true-coverage goal
     metrics_history: List[Dict[str, float]] = []
+    validation_history: List[Dict[str, float]] = []
+    best_validation_coverage = float("-inf")
+    validations_without_improvement = 0
+    stopped_early = False
+    stop_reason = "maximum episodes reached"
+    last_episode = 0
 
     # 2. Training Loop
     for episode in range(1, args.episodes + 1):
+        last_episode = episode
+        # Linear annealing prevents late-stage PPO updates from destroying an
+        # already useful discrete placement policy.
+        start_lr = float(hp["learning_rate"])
+        final_lr = float(hp.get("final_learning_rate", start_lr))
+        progress = (episode - 1) / max(args.episodes - 1, 1)
+        current_lr = start_lr + progress * (final_lr - start_lr)
+        ppo.set_learning_rate(current_lr)
         distribution_seed = args.seed if args.overfit else episode
         obs_dict, infos_dict = env.reset(seed=distribution_seed)
 
@@ -367,12 +446,17 @@ def main():
             fbs_returns_by_agent.append(rets)
             fbs_values_by_agent.append(data["values"])
 
+        actor_diagnostics = {"vbs": {}, "fbs": {}}
         if len(batch_vbs["obs"]) > 0:
-            ppo.update_actor(batch_vbs, "vbs", clip_coef=hp["clip_coef"], ent_coef=hp["ent_coef"],
-                             ppo_epochs=hp["ppo_epochs"], batch_size=hp["batch_size"])
+            actor_diagnostics["vbs"] = ppo.update_actor(
+                batch_vbs, "vbs", clip_coef=hp["clip_coef"], ent_coef=hp["ent_coef"],
+                ppo_epochs=hp["ppo_epochs"], batch_size=hp["batch_size"],
+                target_kl=hp.get("target_kl"))
         if len(batch_fbs["obs"]) > 0:
-            ppo.update_actor(batch_fbs, "fbs", clip_coef=hp["clip_coef"], ent_coef=hp["ent_coef"],
-                             ppo_epochs=hp["ppo_epochs"], batch_size=hp["batch_size"])
+            actor_diagnostics["fbs"] = ppo.update_actor(
+                batch_fbs, "fbs", clip_coef=hp["clip_coef"], ent_coef=hp["ent_coef"],
+                ppo_epochs=hp["ppo_epochs"], batch_size=hp["batch_size"],
+                target_kl=hp.get("target_kl"))
 
         # Critic: team_head keeps its own scalar-per-step GAE pass; vbs/fbs
         # returns and values are transposed from (n_agents, T) to (T, n_agents)
@@ -384,7 +468,7 @@ def main():
         fbs_returns = [list(row) for row in zip(*fbs_returns_by_agent)] if fbs_returns_by_agent else []
         fbs_values = [list(row) for row in zip(*fbs_values_by_agent)] if fbs_values_by_agent else []
 
-        ppo.update_critic({
+        critic_diagnostics = ppo.update_critic({
             "vbs_feats": joint_buffer["vbs_feats"],
             "fbs_feats": joint_buffer["fbs_feats"],
             "global_extra": joint_buffer["global_extra"],
@@ -405,6 +489,40 @@ def main():
         roll_coverage_mean = sum(coverage_window) / len(coverage_window)
         roll_solve_rate = sum(solve_window) / len(solve_window)
 
+        validation_coverage = None
+        should_validate = episode % args.validation_every == 0 or episode == args.episodes
+        if should_validate:
+            validation_coverage = _evaluate_deterministic_coverage(
+                validation_env, ppo,
+                seed_start=(args.seed if args.overfit else args.validation_seed_start),
+                episodes=(1 if args.overfit else args.validation_episodes),
+                fixed_seed=args.overfit,
+            )
+            validation_history.append({
+                "episode": episode,
+                "coverage": validation_coverage,
+                "seed_start": args.seed if args.overfit else args.validation_seed_start,
+                "episodes": 1 if args.overfit else args.validation_episodes,
+            })
+            improvement = validation_coverage - best_validation_coverage
+            if validation_coverage > best_validation_coverage:
+                best_validation_coverage = validation_coverage
+                _save_best_models(ppo, save_dir, episode, validation_coverage)
+            if improvement > args.early_stop_min_delta:
+                validations_without_improvement = 0
+            else:
+                validations_without_improvement += 1
+
+            if (not args.no_early_stopping
+                    and episode >= args.early_stop_min_episodes
+                    and validations_without_improvement >= args.early_stop_patience):
+                stopped_early = True
+                stop_reason = (
+                    f"validation coverage improved by no more than "
+                    f"{args.early_stop_min_delta:.4f} for "
+                    f"{validations_without_improvement} checks"
+                )
+
         metrics = {
             "Reward/Episode": episode_reward,
             # Raw episode_reward sums over a variable-length rollout, so
@@ -417,7 +535,24 @@ def main():
             "Diagnostics/Episode_Length": env.step_count,
             "Diagnostics/Capacity_Utilization": env_config["agent_manager"].get_capacity_utilization(),
             "Diagnostics/Truncated": 1.0 if episode_truncated else 0.0,
+            "Optimization/Learning_Rate": current_lr,
+            "Policy/VBS_Normalized_Entropy": actor_diagnostics["vbs"].get("normalized_entropy", 0.0),
+            "Policy/FBS_Normalized_Entropy": actor_diagnostics["fbs"].get("normalized_entropy", 0.0),
+            "Policy/VBS_Entropy": actor_diagnostics["vbs"].get("entropy", 0.0),
+            "Policy/FBS_Entropy": actor_diagnostics["fbs"].get("entropy", 0.0),
+            "Policy/VBS_MaxProbability": actor_diagnostics["vbs"].get("max_probability", 0.0),
+            "Policy/FBS_MaxProbability": actor_diagnostics["fbs"].get("max_probability", 0.0),
+            "Policy/VBS_ApproxKL": actor_diagnostics["vbs"].get("approx_kl", 0.0),
+            "Policy/FBS_ApproxKL": actor_diagnostics["fbs"].get("approx_kl", 0.0),
+            "Policy/VBS_ClipFraction": actor_diagnostics["vbs"].get("clip_fraction", 0.0),
+            "Policy/FBS_ClipFraction": actor_diagnostics["fbs"].get("clip_fraction", 0.0),
+            "Optimization/VBS_EpochsRun": actor_diagnostics["vbs"].get("epochs_run", 0.0),
+            "Optimization/FBS_EpochsRun": actor_diagnostics["fbs"].get("epochs_run", 0.0),
+            "Critic/Loss": critic_diagnostics.get("loss", 0.0),
+            "EarlyStopping/ChecksWithoutImprovement": float(validations_without_improvement),
         }
+        if validation_coverage is not None:
+            metrics["Validation/Coverage"] = validation_coverage
         tracker.log_episode(metrics, step=episode)
         metrics_history.append(metrics)
 
@@ -429,12 +564,32 @@ def main():
                 f"Solve100: {roll_solve_rate:.1%} | "
                 f"Length: {env.step_count}"
             )
-        if episode % args.save_every == 0:
+        should_save = episode % args.save_every == 0 or episode == args.episodes or stopped_early
+        if should_save:
             _save_models(ppo, save_dir, episode)
             _dump_metrics_history(save_dir, metrics_history)
+            with open(os.path.join(save_dir, "validation_history.json"), "w") as f:
+                json.dump(validation_history, f, indent=2)
 
-    _save_models(ppo, save_dir, args.episodes)  # Final save regardless of cadence
+        if stopped_early:
+            print(
+                f"Early stopping at episode {episode}: {stop_reason}. "
+                f"Best deterministic validation coverage={best_validation_coverage:.2%}"
+            )
+            break
+
+    if not stopped_early and last_episode % args.save_every != 0:
+        _save_models(ppo, save_dir, last_episode)  # Stable final aliases.
     _dump_metrics_history(save_dir, metrics_history)
+    with open(os.path.join(save_dir, "training_summary.json"), "w") as f:
+        json.dump({
+            "completed": True,
+            "status": "early_stopped" if stopped_early else "max_episodes",
+            "episodes_completed": last_episode,
+            "episodes_requested": args.episodes,
+            "best_validation_coverage": best_validation_coverage,
+            "stop_reason": stop_reason,
+        }, f, indent=2)
     print("Training Complete. Models saved. Run inference.py to visualize.")
     tracker.close()
     print("Training Complete. Models ready for PyWiSim Evaluation.")

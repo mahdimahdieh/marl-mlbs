@@ -2,7 +2,10 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.distributions.categorical import Categorical
+
+
 import numpy as np
+import math
 from typing import Dict, Tuple, List
 
 
@@ -179,6 +182,12 @@ class HeterogeneousPPOManager:
             list(self.vbs_actor.parameters()) + list(self.fbs_actor.parameters()), lr=lr, eps=1e-5)
         self.critic_optimizer = optim.Adam(self.critic.parameters(), lr=lr, eps=1e-5)
 
+    def set_learning_rate(self, learning_rate: float) -> None:
+        """Apply the same annealed rate to actor and critic optimizers."""
+        for optimizer in (self.actor_optimizer, self.critic_optimizer):
+            for group in optimizer.param_groups:
+                group["lr"] = float(learning_rate)
+
     def get_action(self, obs, agent_type, action_mask=None):
         net = self.vbs_actor if agent_type == "vbs" else self.fbs_actor
         net.eval()
@@ -206,7 +215,8 @@ class HeterogeneousPPOManager:
 
     def update_actor(self, batch_data: Dict[str, List], agent_type: str,
                      clip_coef: float = 0.2, ent_coef: float = 0.01,
-                     ppo_epochs: int = 4, batch_size: int = 64):
+                     ppo_epochs: int = 4, batch_size: int = 64,
+                     target_kl: float = None):
         actor = self.vbs_actor if agent_type == "vbs" else self.fbs_actor
         actor.train()
 
@@ -225,9 +235,12 @@ class HeterogeneousPPOManager:
         b_advantages = (b_advantages - b_advantages.mean()) / (b_advantages.std() + 1e-8)
         indices = torch.arange(dataset_size, device=self.device)
 
+        approx_kls, clip_fracs = [], []
+        epochs_run = 0
         for epoch in range(ppo_epochs):
             perm = torch.randperm(dataset_size, device=self.device)
             indices = indices[perm]
+            epoch_kls = []
             for start in range(0, dataset_size, batch_size):
                 mb_idx = indices[start:start + batch_size]
                 mb_masks = b_masks[mb_idx] if b_masks is not None else None
@@ -237,11 +250,20 @@ class HeterogeneousPPOManager:
                 )
                 logratio = new_logprob - b_logprobs[mb_idx]
                 ratio = torch.exp(logratio)
+                with torch.no_grad():
+                    approx_kl = ((ratio - 1.0) - logratio).mean()
+                    clip_frac = ((ratio - 1.0).abs() > clip_coef).float().mean()
+                    epoch_kls.append(float(approx_kl.cpu()))
+                    approx_kls.append(float(approx_kl.cpu()))
+                    clip_fracs.append(float(clip_frac.cpu()))
 
                 pg_loss1 = -b_advantages[mb_idx] * ratio
                 pg_loss2 = -b_advantages[mb_idx] * torch.clamp(ratio, 1.0 - clip_coef, 1.0 + clip_coef)
                 pg_loss = torch.max(pg_loss1, pg_loss2).mean()
 
+                # Keep the original PPO entropy scale.  Normalized entropy is
+                # reported below as a diagnostic only; using it in the loss
+                # made the wide VBS policy remain nearly uniform.
                 loss = pg_loss - ent_coef * entropy.mean()
 
                 self.actor_optimizer.zero_grad()
@@ -250,6 +272,25 @@ class HeterogeneousPPOManager:
                     list(self.vbs_actor.parameters()) + list(self.fbs_actor.parameters()), max_norm=0.5
                 )
                 self.actor_optimizer.step()
+            epochs_run = epoch + 1
+            if target_kl is not None and epoch_kls and np.mean(epoch_kls) > target_kl:
+                break
+
+        with torch.no_grad():
+            logits = actor.actor(b_obs)
+            if b_masks is not None:
+                logits = torch.where(b_masks.bool(), logits, torch.full_like(logits, -1e9))
+            probs = torch.softmax(logits, dim=-1)
+            entropy = -(probs * probs.clamp_min(1e-12).log()).sum(dim=-1)
+            normalized_entropy = entropy / math.log(logits.shape[-1])
+        return {
+            "entropy": float(entropy.mean().cpu()),
+            "normalized_entropy": float(normalized_entropy.mean().cpu()),
+            "max_probability": float(probs.max(dim=-1).values.mean().cpu()),
+            "approx_kl": float(np.mean(approx_kls)) if approx_kls else 0.0,
+            "clip_fraction": float(np.mean(clip_fracs)) if clip_fracs else 0.0,
+            "epochs_run": float(epochs_run),
+        }
 
     def update_critic(self, joint_batch, vf_coef=0.5, ppo_epochs=4, batch_size=64, clip_coef=0.2):
         """One training row per ENVIRONMENT STEP. "team" targets are scalar per
@@ -275,6 +316,7 @@ class HeterogeneousPPOManager:
         dataset_size = b_returns["team"].shape[0]
         indices = torch.arange(dataset_size, device=self.device)
 
+        losses = []
         for epoch in range(ppo_epochs):
             perm = torch.randperm(dataset_size, device=self.device)
             indices = indices[perm]
@@ -300,6 +342,8 @@ class HeterogeneousPPOManager:
                 loss.backward()
                 nn.utils.clip_grad_norm_(self.critic.parameters(), max_norm=0.5)
                 self.critic_optimizer.step()
+                losses.append(float(loss.detach().cpu()))
+        return {"loss": float(np.mean(losses)) if losses else 0.0}
 
     def get_deterministic_action(self, obs: torch.Tensor, agent_type: str, action_mask: torch.Tensor = None) -> int:
         actor = self.vbs_actor if agent_type == "vbs" else self.fbs_actor
