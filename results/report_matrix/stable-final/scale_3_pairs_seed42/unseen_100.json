@@ -1,0 +1,1011 @@
+{
+  "num_episodes": 100,
+  "solve_rate": 0.0,
+  "coverage_mean": 0.67251,
+  "coverage_std": 0.013594480497613717,
+  "reward_mean": 33.8205755412779,
+  "reward_std": 0.80813859481681,
+  "length_mean": 100,
+  "episodes": [
+    {
+      "episode_index": 0,
+      "seed": 10000,
+      "steps": 100,
+      "true_coverage": 0.68,
+      "total_reward": 33.94914199635926,
+      "mean_reward_per_step": 0.3394914199635926,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 1,
+      "seed": 10001,
+      "steps": 100,
+      "true_coverage": 0.677,
+      "total_reward": 33.31931885334597,
+      "mean_reward_per_step": 0.3331931885334597,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 2,
+      "seed": 10002,
+      "steps": 100,
+      "true_coverage": 0.678,
+      "total_reward": 33.906235258287886,
+      "mean_reward_per_step": 0.33906235258287887,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 3,
+      "seed": 10003,
+      "steps": 100,
+      "true_coverage": 0.681,
+      "total_reward": 33.527440423506114,
+      "mean_reward_per_step": 0.33527440423506116,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 4,
+      "seed": 10004,
+      "steps": 100,
+      "true_coverage": 0.685,
+      "total_reward": 34.15802813261561,
+      "mean_reward_per_step": 0.34158028132615614,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 5,
+      "seed": 10005,
+      "steps": 100,
+      "true_coverage": 0.686,
+      "total_reward": 34.569053539056235,
+      "mean_reward_per_step": 0.3456905353905623,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 6,
+      "seed": 10006,
+      "steps": 100,
+      "true_coverage": 0.695,
+      "total_reward": 35.087309534402316,
+      "mean_reward_per_step": 0.35087309534402317,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 7,
+      "seed": 10007,
+      "steps": 100,
+      "true_coverage": 0.662,
+      "total_reward": 33.91818770333435,
+      "mean_reward_per_step": 0.33918187703334346,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 8,
+      "seed": 10008,
+      "steps": 100,
+      "true_coverage": 0.671,
+      "total_reward": 33.29103285831793,
+      "mean_reward_per_step": 0.33291032858317926,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 9,
+      "seed": 10009,
+      "steps": 100,
+      "true_coverage": 0.683,
+      "total_reward": 33.6966893391456,
+      "mean_reward_per_step": 0.336966893391456,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 10,
+      "seed": 10010,
+      "steps": 100,
+      "true_coverage": 0.663,
+      "total_reward": 33.533099826252375,
+      "mean_reward_per_step": 0.33533099826252377,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 11,
+      "seed": 10011,
+      "steps": 100,
+      "true_coverage": 0.688,
+      "total_reward": 34.39255140182847,
+      "mean_reward_per_step": 0.3439255140182847,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 12,
+      "seed": 10012,
+      "steps": 100,
+      "true_coverage": 0.667,
+      "total_reward": 33.520318985915374,
+      "mean_reward_per_step": 0.33520318985915376,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 13,
+      "seed": 10013,
+      "steps": 100,
+      "true_coverage": 0.664,
+      "total_reward": 32.36327879719629,
+      "mean_reward_per_step": 0.3236327879719629,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 14,
+      "seed": 10014,
+      "steps": 100,
+      "true_coverage": 0.677,
+      "total_reward": 33.76919297690859,
+      "mean_reward_per_step": 0.3376919297690859,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 15,
+      "seed": 10015,
+      "steps": 100,
+      "true_coverage": 0.65,
+      "total_reward": 32.76736665656618,
+      "mean_reward_per_step": 0.3276736665656618,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 16,
+      "seed": 10016,
+      "steps": 100,
+      "true_coverage": 0.665,
+      "total_reward": 32.59550001872318,
+      "mean_reward_per_step": 0.3259550001872318,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 17,
+      "seed": 10017,
+      "steps": 100,
+      "true_coverage": 0.679,
+      "total_reward": 33.693843199798266,
+      "mean_reward_per_step": 0.3369384319979827,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 18,
+      "seed": 10018,
+      "steps": 100,
+      "true_coverage": 0.671,
+      "total_reward": 34.23805236964735,
+      "mean_reward_per_step": 0.3423805236964735,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 19,
+      "seed": 10019,
+      "steps": 100,
+      "true_coverage": 0.667,
+      "total_reward": 33.62700227202635,
+      "mean_reward_per_step": 0.3362700227202635,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 20,
+      "seed": 10020,
+      "steps": 100,
+      "true_coverage": 0.655,
+      "total_reward": 32.13703975050104,
+      "mean_reward_per_step": 0.3213703975050104,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 21,
+      "seed": 10021,
+      "steps": 100,
+      "true_coverage": 0.679,
+      "total_reward": 35.02124669391382,
+      "mean_reward_per_step": 0.35021246693913816,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 22,
+      "seed": 10022,
+      "steps": 100,
+      "true_coverage": 0.691,
+      "total_reward": 34.89381057773176,
+      "mean_reward_per_step": 0.34893810577731765,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 23,
+      "seed": 10023,
+      "steps": 100,
+      "true_coverage": 0.668,
+      "total_reward": 34.15256415872607,
+      "mean_reward_per_step": 0.34152564158726073,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 24,
+      "seed": 10024,
+      "steps": 100,
+      "true_coverage": 0.674,
+      "total_reward": 33.94457919901797,
+      "mean_reward_per_step": 0.3394457919901797,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 25,
+      "seed": 10025,
+      "steps": 100,
+      "true_coverage": 0.69,
+      "total_reward": 34.51095882207235,
+      "mean_reward_per_step": 0.34510958822072346,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 26,
+      "seed": 10026,
+      "steps": 100,
+      "true_coverage": 0.676,
+      "total_reward": 34.02634227988021,
+      "mean_reward_per_step": 0.3402634227988021,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 27,
+      "seed": 10027,
+      "steps": 100,
+      "true_coverage": 0.645,
+      "total_reward": 31.871646981946736,
+      "mean_reward_per_step": 0.31871646981946733,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 28,
+      "seed": 10028,
+      "steps": 100,
+      "true_coverage": 0.672,
+      "total_reward": 34.16952053187754,
+      "mean_reward_per_step": 0.3416952053187754,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 29,
+      "seed": 10029,
+      "steps": 100,
+      "true_coverage": 0.68,
+      "total_reward": 33.86899529365931,
+      "mean_reward_per_step": 0.3386899529365931,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 30,
+      "seed": 10030,
+      "steps": 100,
+      "true_coverage": 0.639,
+      "total_reward": 31.576689979003717,
+      "mean_reward_per_step": 0.3157668997900372,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 31,
+      "seed": 10031,
+      "steps": 100,
+      "true_coverage": 0.657,
+      "total_reward": 33.42662977603225,
+      "mean_reward_per_step": 0.3342662977603225,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 32,
+      "seed": 10032,
+      "steps": 100,
+      "true_coverage": 0.681,
+      "total_reward": 33.99126835464759,
+      "mean_reward_per_step": 0.33991268354647586,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 33,
+      "seed": 10033,
+      "steps": 100,
+      "true_coverage": 0.693,
+      "total_reward": 34.79456838464123,
+      "mean_reward_per_step": 0.34794568384641233,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 34,
+      "seed": 10034,
+      "steps": 100,
+      "true_coverage": 0.653,
+      "total_reward": 33.38333302416101,
+      "mean_reward_per_step": 0.3338333302416101,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 35,
+      "seed": 10035,
+      "steps": 100,
+      "true_coverage": 0.663,
+      "total_reward": 33.35476989635682,
+      "mean_reward_per_step": 0.33354769896356823,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 36,
+      "seed": 10036,
+      "steps": 100,
+      "true_coverage": 0.685,
+      "total_reward": 34.69577331777852,
+      "mean_reward_per_step": 0.34695773317778517,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 37,
+      "seed": 10037,
+      "steps": 100,
+      "true_coverage": 0.664,
+      "total_reward": 33.54124567408291,
+      "mean_reward_per_step": 0.3354124567408291,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 38,
+      "seed": 10038,
+      "steps": 100,
+      "true_coverage": 0.666,
+      "total_reward": 33.95073135099731,
+      "mean_reward_per_step": 0.3395073135099731,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 39,
+      "seed": 10039,
+      "steps": 100,
+      "true_coverage": 0.675,
+      "total_reward": 33.48918971827617,
+      "mean_reward_per_step": 0.33489189718276174,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 40,
+      "seed": 10040,
+      "steps": 100,
+      "true_coverage": 0.662,
+      "total_reward": 32.76477391202198,
+      "mean_reward_per_step": 0.32764773912021977,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 41,
+      "seed": 10041,
+      "steps": 100,
+      "true_coverage": 0.666,
+      "total_reward": 33.434885920180015,
+      "mean_reward_per_step": 0.33434885920180013,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 42,
+      "seed": 10042,
+      "steps": 100,
+      "true_coverage": 0.679,
+      "total_reward": 33.95137441985627,
+      "mean_reward_per_step": 0.33951374419856273,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 43,
+      "seed": 10043,
+      "steps": 100,
+      "true_coverage": 0.709,
+      "total_reward": 35.58728944448567,
+      "mean_reward_per_step": 0.3558728944448567,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 44,
+      "seed": 10044,
+      "steps": 100,
+      "true_coverage": 0.665,
+      "total_reward": 32.63556472305468,
+      "mean_reward_per_step": 0.3263556472305468,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 45,
+      "seed": 10045,
+      "steps": 100,
+      "true_coverage": 0.666,
+      "total_reward": 33.349277324078166,
+      "mean_reward_per_step": 0.33349277324078164,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 46,
+      "seed": 10046,
+      "steps": 100,
+      "true_coverage": 0.66,
+      "total_reward": 33.1989375461937,
+      "mean_reward_per_step": 0.33198937546193696,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 47,
+      "seed": 10047,
+      "steps": 100,
+      "true_coverage": 0.662,
+      "total_reward": 33.264840852433444,
+      "mean_reward_per_step": 0.3326484085243344,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 48,
+      "seed": 10048,
+      "steps": 100,
+      "true_coverage": 0.679,
+      "total_reward": 34.84777425989244,
+      "mean_reward_per_step": 0.3484777425989244,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 49,
+      "seed": 10049,
+      "steps": 100,
+      "true_coverage": 0.678,
+      "total_reward": 33.55361073358126,
+      "mean_reward_per_step": 0.3355361073358126,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 50,
+      "seed": 10050,
+      "steps": 100,
+      "true_coverage": 0.693,
+      "total_reward": 35.369296676541964,
+      "mean_reward_per_step": 0.3536929667654196,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 51,
+      "seed": 10051,
+      "steps": 100,
+      "true_coverage": 0.679,
+      "total_reward": 34.16436343620401,
+      "mean_reward_per_step": 0.34164363436204015,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 52,
+      "seed": 10052,
+      "steps": 100,
+      "true_coverage": 0.667,
+      "total_reward": 32.97549337297818,
+      "mean_reward_per_step": 0.32975493372978176,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 53,
+      "seed": 10053,
+      "steps": 100,
+      "true_coverage": 0.67,
+      "total_reward": 33.528754376087,
+      "mean_reward_per_step": 0.33528754376087,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 54,
+      "seed": 10054,
+      "steps": 100,
+      "true_coverage": 0.675,
+      "total_reward": 34.07221965555296,
+      "mean_reward_per_step": 0.34072219655552966,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 55,
+      "seed": 10055,
+      "steps": 100,
+      "true_coverage": 0.662,
+      "total_reward": 33.07614065368201,
+      "mean_reward_per_step": 0.3307614065368201,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 56,
+      "seed": 10056,
+      "steps": 100,
+      "true_coverage": 0.664,
+      "total_reward": 34.019433462952286,
+      "mean_reward_per_step": 0.34019433462952287,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 57,
+      "seed": 10057,
+      "steps": 100,
+      "true_coverage": 0.664,
+      "total_reward": 33.56112778788302,
+      "mean_reward_per_step": 0.33561127787883016,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 58,
+      "seed": 10058,
+      "steps": 100,
+      "true_coverage": 0.693,
+      "total_reward": 34.10195356881371,
+      "mean_reward_per_step": 0.34101953568813714,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 59,
+      "seed": 10059,
+      "steps": 100,
+      "true_coverage": 0.678,
+      "total_reward": 33.936394776242594,
+      "mean_reward_per_step": 0.33936394776242595,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 60,
+      "seed": 10060,
+      "steps": 100,
+      "true_coverage": 0.676,
+      "total_reward": 34.391047880178235,
+      "mean_reward_per_step": 0.3439104788017823,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 61,
+      "seed": 10061,
+      "steps": 100,
+      "true_coverage": 0.667,
+      "total_reward": 33.44253973126964,
+      "mean_reward_per_step": 0.3344253973126964,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 62,
+      "seed": 10062,
+      "steps": 100,
+      "true_coverage": 0.654,
+      "total_reward": 32.99338354457194,
+      "mean_reward_per_step": 0.3299338354457194,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 63,
+      "seed": 10063,
+      "steps": 100,
+      "true_coverage": 0.667,
+      "total_reward": 33.29137017365509,
+      "mean_reward_per_step": 0.3329137017365509,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 64,
+      "seed": 10064,
+      "steps": 100,
+      "true_coverage": 0.659,
+      "total_reward": 34.06799653802326,
+      "mean_reward_per_step": 0.3406799653802326,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 65,
+      "seed": 10065,
+      "steps": 100,
+      "true_coverage": 0.675,
+      "total_reward": 33.3681965837246,
+      "mean_reward_per_step": 0.33368196583724596,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 66,
+      "seed": 10066,
+      "steps": 100,
+      "true_coverage": 0.652,
+      "total_reward": 32.41049810421186,
+      "mean_reward_per_step": 0.3241049810421186,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 67,
+      "seed": 10067,
+      "steps": 100,
+      "true_coverage": 0.675,
+      "total_reward": 34.39617686938164,
+      "mean_reward_per_step": 0.3439617686938164,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 68,
+      "seed": 10068,
+      "steps": 100,
+      "true_coverage": 0.677,
+      "total_reward": 34.23969992346909,
+      "mean_reward_per_step": 0.3423969992346909,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 69,
+      "seed": 10069,
+      "steps": 100,
+      "true_coverage": 0.654,
+      "total_reward": 33.22030589747096,
+      "mean_reward_per_step": 0.3322030589747096,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 70,
+      "seed": 10070,
+      "steps": 100,
+      "true_coverage": 0.664,
+      "total_reward": 33.892815412338976,
+      "mean_reward_per_step": 0.3389281541233898,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 71,
+      "seed": 10071,
+      "steps": 100,
+      "true_coverage": 0.679,
+      "total_reward": 34.66905022041434,
+      "mean_reward_per_step": 0.34669050220414344,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 72,
+      "seed": 10072,
+      "steps": 100,
+      "true_coverage": 0.677,
+      "total_reward": 34.22953387883327,
+      "mean_reward_per_step": 0.34229533878833274,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 73,
+      "seed": 10073,
+      "steps": 100,
+      "true_coverage": 0.692,
+      "total_reward": 35.41132404383265,
+      "mean_reward_per_step": 0.3541132404383265,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 74,
+      "seed": 10074,
+      "steps": 100,
+      "true_coverage": 0.681,
+      "total_reward": 33.860459437301415,
+      "mean_reward_per_step": 0.33860459437301416,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 75,
+      "seed": 10075,
+      "steps": 100,
+      "true_coverage": 0.686,
+      "total_reward": 35.1313636165556,
+      "mean_reward_per_step": 0.35131363616555605,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 76,
+      "seed": 10076,
+      "steps": 100,
+      "true_coverage": 0.676,
+      "total_reward": 34.03943128157686,
+      "mean_reward_per_step": 0.3403943128157686,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 77,
+      "seed": 10077,
+      "steps": 100,
+      "true_coverage": 0.691,
+      "total_reward": 34.73626798439991,
+      "mean_reward_per_step": 0.3473626798439991,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 78,
+      "seed": 10078,
+      "steps": 100,
+      "true_coverage": 0.659,
+      "total_reward": 33.67921779348283,
+      "mean_reward_per_step": 0.3367921779348283,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 79,
+      "seed": 10079,
+      "steps": 100,
+      "true_coverage": 0.651,
+      "total_reward": 32.41556283581481,
+      "mean_reward_per_step": 0.3241556283581481,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 80,
+      "seed": 10080,
+      "steps": 100,
+      "true_coverage": 0.668,
+      "total_reward": 33.674770944378785,
+      "mean_reward_per_step": 0.33674770944378785,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 81,
+      "seed": 10081,
+      "steps": 100,
+      "true_coverage": 0.658,
+      "total_reward": 33.32889641829379,
+      "mean_reward_per_step": 0.33328896418293785,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 82,
+      "seed": 10082,
+      "steps": 100,
+      "true_coverage": 0.68,
+      "total_reward": 34.0407616756188,
+      "mean_reward_per_step": 0.340407616756188,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 83,
+      "seed": 10083,
+      "steps": 100,
+      "true_coverage": 0.678,
+      "total_reward": 34.16085931318766,
+      "mean_reward_per_step": 0.3416085931318766,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 84,
+      "seed": 10084,
+      "steps": 100,
+      "true_coverage": 0.657,
+      "total_reward": 32.90707229571804,
+      "mean_reward_per_step": 0.3290707229571804,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 85,
+      "seed": 10085,
+      "steps": 100,
+      "true_coverage": 0.664,
+      "total_reward": 33.330348050798534,
+      "mean_reward_per_step": 0.33330348050798536,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 86,
+      "seed": 10086,
+      "steps": 100,
+      "true_coverage": 0.687,
+      "total_reward": 34.60491225770638,
+      "mean_reward_per_step": 0.34604912257706383,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 87,
+      "seed": 10087,
+      "steps": 100,
+      "true_coverage": 0.663,
+      "total_reward": 33.41803886726071,
+      "mean_reward_per_step": 0.33418038867260713,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 88,
+      "seed": 10088,
+      "steps": 100,
+      "true_coverage": 0.677,
+      "total_reward": 34.16446322455469,
+      "mean_reward_per_step": 0.34164463224554686,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 89,
+      "seed": 10089,
+      "steps": 100,
+      "true_coverage": 0.69,
+      "total_reward": 34.782060256336216,
+      "mean_reward_per_step": 0.34782060256336217,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 90,
+      "seed": 10090,
+      "steps": 100,
+      "true_coverage": 0.673,
+      "total_reward": 34.181509989726074,
+      "mean_reward_per_step": 0.3418150998972607,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 91,
+      "seed": 10091,
+      "steps": 100,
+      "true_coverage": 0.723,
+      "total_reward": 36.584830929445395,
+      "mean_reward_per_step": 0.36584830929445394,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 92,
+      "seed": 10092,
+      "steps": 100,
+      "true_coverage": 0.666,
+      "total_reward": 33.98672238360557,
+      "mean_reward_per_step": 0.33986722383605567,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 93,
+      "seed": 10093,
+      "steps": 100,
+      "true_coverage": 0.654,
+      "total_reward": 33.21386567108611,
+      "mean_reward_per_step": 0.3321386567108611,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 94,
+      "seed": 10094,
+      "steps": 100,
+      "true_coverage": 0.661,
+      "total_reward": 33.658416267277836,
+      "mean_reward_per_step": 0.33658416267277835,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 95,
+      "seed": 10095,
+      "steps": 100,
+      "true_coverage": 0.679,
+      "total_reward": 34.24760861835206,
+      "mean_reward_per_step": 0.3424760861835206,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 96,
+      "seed": 10096,
+      "steps": 100,
+      "true_coverage": 0.686,
+      "total_reward": 34.376323325176365,
+      "mean_reward_per_step": 0.34376323325176367,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 97,
+      "seed": 10097,
+      "steps": 100,
+      "true_coverage": 0.654,
+      "total_reward": 32.5318734580832,
+      "mean_reward_per_step": 0.325318734580832,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 98,
+      "seed": 10098,
+      "steps": 100,
+      "true_coverage": 0.692,
+      "total_reward": 34.87006961096211,
+      "mean_reward_per_step": 0.3487006961096211,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode_index": 99,
+      "seed": 10099,
+      "steps": 100,
+      "true_coverage": 0.663,
+      "total_reward": 33.99085400846084,
+      "mean_reward_per_step": 0.3399085400846084,
+      "terminated": false,
+      "truncated": true
+    }
+  ]
+}

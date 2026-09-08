@@ -1,0 +1,109 @@
+{
+  "completed_at_utc": "2026-09-05T17:36:15.241570+00:00",
+  "run_dir": "models/report_matrix/stable-final/scale_7_pairs_seed42/20260905-200624",
+  "checkpoint": "models/report_matrix/stable-final/scale_7_pairs_seed42/20260905-200624/selected_checkpoint",
+  "checkpoint_selection": {
+    "selection_metric": "mean deterministic coverage on the validation seed set",
+    "selected_episode": 1200,
+    "selected_score": 0.9733499999999999,
+    "validation_history": [
+      {
+        "episode": 100,
+        "coverage": 0.3927999999999999,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 200,
+        "coverage": 0.55315,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 300,
+        "coverage": 0.8669,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 400,
+        "coverage": 0.9124500000000001,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 500,
+        "coverage": 0.9469,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 600,
+        "coverage": 0.9386000000000001,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 700,
+        "coverage": 0.9637,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 800,
+        "coverage": 0.9662999999999998,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 900,
+        "coverage": 0.95615,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1000,
+        "coverage": 0.9638500000000001,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1100,
+        "coverage": 0.9627999999999999,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1200,
+        "coverage": 0.9733499999999999,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1300,
+        "coverage": 0.9414499999999999,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1400,
+        "coverage": 0.96975,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1500,
+        "coverage": 0.943,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1600,
+        "coverage": 0.9575499999999998,
+        "seed_start": 8000,
+        "episodes": 20
+      }
+    ]
+  },
+  "unseen_summary": "results/report_matrix/stable-final/scale_7_pairs_seed42/unseen_100.json"
+}

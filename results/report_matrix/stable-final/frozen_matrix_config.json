@@ -1,0 +1,41 @@
+{
+  "base_config": "config/simulation_config.json",
+  "graph": "config/graph_map.json",
+  "generated_config_dir": "config/scaling",
+  "models_root": "models/report_matrix",
+  "results_root": "results/report_matrix",
+  "episodes": 2000,
+  "training_termination_goal": 0.99,
+  "save_every": 250,
+  "log_every": 25,
+  "general_pair_count": 5,
+  "general_seeds": [
+    42,
+    142,
+    242
+  ],
+  "include_overfit": true,
+  "overfit_seed": 42,
+  "scaling_pair_counts": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "scaling_seed": 42,
+  "evaluation_seed_start": 10000,
+  "evaluation_episodes": 100,
+  "validation_seed_start": 8000,
+  "validation_episodes": 20,
+  "validation_every": 100,
+  "early_stop_min_episodes": 750,
+  "early_stop_patience": 4,
+  "early_stop_min_delta": 0.002,
+  "coverage_thresholds": [
+    0.9,
+    0.95,
+    0.99
+  ]
+}

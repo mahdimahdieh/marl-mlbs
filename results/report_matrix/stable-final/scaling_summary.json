@@ -1,0 +1,76 @@
+{
+  "evaluation_seed_start": 10000,
+  "evaluation_episodes": 100,
+  "rows": [
+    {
+      "pair_count": 2,
+      "total_agents": 4,
+      "coverage_mean": 0.44771,
+      "coverage_std": 0.015352716372030069,
+      "mean_episode_length": 100,
+      "reach_rate_0.90": 0.0,
+      "reach_rate_0.95": 0.0,
+      "reach_rate_0.99": 0.0
+    },
+    {
+      "pair_count": 3,
+      "total_agents": 6,
+      "coverage_mean": 0.67251,
+      "coverage_std": 0.013594480497613717,
+      "mean_episode_length": 100,
+      "reach_rate_0.90": 0.0,
+      "reach_rate_0.95": 0.0,
+      "reach_rate_0.99": 0.0
+    },
+    {
+      "pair_count": 4,
+      "total_agents": 8,
+      "coverage_mean": 0.76522,
+      "coverage_std": 0.01291710493880112,
+      "mean_episode_length": 100,
+      "reach_rate_0.90": 0.0,
+      "reach_rate_0.95": 0.0,
+      "reach_rate_0.99": 0.0
+    },
+    {
+      "pair_count": 5,
+      "total_agents": 10,
+      "coverage_mean": 0.89035,
+      "coverage_std": 0.010192521768433962,
+      "mean_episode_length": 100,
+      "reach_rate_0.90": 0.2,
+      "reach_rate_0.95": 0.0,
+      "reach_rate_0.99": 0.0
+    },
+    {
+      "pair_count": 6,
+      "total_agents": 12,
+      "coverage_mean": 0.92706,
+      "coverage_std": 0.034445266728536136,
+      "mean_episode_length": 100,
+      "reach_rate_0.90": 0.68,
+      "reach_rate_0.95": 0.39,
+      "reach_rate_0.99": 0.0
+    },
+    {
+      "pair_count": 7,
+      "total_agents": 14,
+      "coverage_mean": 0.9766,
+      "coverage_std": 0.004647580015448904,
+      "mean_episode_length": 100,
+      "reach_rate_0.90": 1.0,
+      "reach_rate_0.95": 1.0,
+      "reach_rate_0.99": 0.0
+    }
+  ],
+  "minimum_pairs_by_mean_coverage": {
+    "0.90": 6,
+    "0.95": 7,
+    "0.99": null
+  },
+  "minimum_pairs_with_at_least_90pct_reach_rate": {
+    "0.90": 7,
+    "0.95": 7,
+    "0.99": null
+  }
+}
