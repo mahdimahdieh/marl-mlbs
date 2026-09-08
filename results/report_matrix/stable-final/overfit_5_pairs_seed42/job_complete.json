@@ -1,0 +1,67 @@
+{
+  "completed_at_utc": "2026-09-05T12:09:21.691822+00:00",
+  "run_dir": "models/report_matrix/stable-final/overfit_5_pairs_seed42/20260905-151809",
+  "checkpoint": "models/report_matrix/stable-final/overfit_5_pairs_seed42/20260905-151809/selected_checkpoint",
+  "checkpoint_selection": {
+    "selection_metric": "mean deterministic coverage on the validation seed set",
+    "selected_episode": 500,
+    "selected_score": 0.894,
+    "validation_history": [
+      {
+        "episode": 100,
+        "coverage": 0.534,
+        "seed_start": 42,
+        "episodes": 1
+      },
+      {
+        "episode": 200,
+        "coverage": 0.581,
+        "seed_start": 42,
+        "episodes": 1
+      },
+      {
+        "episode": 300,
+        "coverage": 0.79,
+        "seed_start": 42,
+        "episodes": 1
+      },
+      {
+        "episode": 400,
+        "coverage": 0.829,
+        "seed_start": 42,
+        "episodes": 1
+      },
+      {
+        "episode": 500,
+        "coverage": 0.894,
+        "seed_start": 42,
+        "episodes": 1
+      },
+      {
+        "episode": 600,
+        "coverage": 0.887,
+        "seed_start": 42,
+        "episodes": 1
+      },
+      {
+        "episode": 700,
+        "coverage": 0.887,
+        "seed_start": 42,
+        "episodes": 1
+      },
+      {
+        "episode": 800,
+        "coverage": 0.887,
+        "seed_start": 42,
+        "episodes": 1
+      },
+      {
+        "episode": 900,
+        "coverage": 0.883,
+        "seed_start": 42,
+        "episodes": 1
+      }
+    ]
+  },
+  "unseen_summary": "results/report_matrix/stable-final/overfit_5_pairs_seed42/unseen_100.json"
+}
