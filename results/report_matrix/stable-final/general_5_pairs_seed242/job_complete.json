@@ -1,0 +1,79 @@
+{
+  "completed_at_utc": "2026-09-05T13:38:36.619297+00:00",
+  "run_dir": "models/report_matrix/stable-final/general_5_pairs_seed242/20260905-164112",
+  "checkpoint": "models/report_matrix/stable-final/general_5_pairs_seed242/20260905-164112/selected_checkpoint",
+  "checkpoint_selection": {
+    "selection_metric": "mean deterministic coverage on the validation seed set",
+    "selected_episode": 700,
+    "selected_score": 0.89725,
+    "validation_history": [
+      {
+        "episode": 100,
+        "coverage": 0.21875,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 200,
+        "coverage": 0.22115,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 300,
+        "coverage": 0.3514,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 400,
+        "coverage": 0.5995499999999999,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 500,
+        "coverage": 0.8095499999999998,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 600,
+        "coverage": 0.8762500000000001,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 700,
+        "coverage": 0.89725,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 800,
+        "coverage": 0.8756999999999999,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 900,
+        "coverage": 0.8756999999999999,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1000,
+        "coverage": 0.8830000000000002,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1100,
+        "coverage": 0.8745499999999999,
+        "seed_start": 8000,
+        "episodes": 20
+      }
+    ]
+  },
+  "unseen_summary": "results/report_matrix/stable-final/general_5_pairs_seed242/unseen_100.json"
+}
