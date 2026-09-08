@@ -1,0 +1,94 @@
+{
+  "env_settings": {
+    "max_cycles": 100,
+    "num_users": 1000,
+    "termination_goal": 0.99,
+    "vbs_sensing_radius_multiplier": 2.5,
+    "fbs_sensing_radius_multiplier": 1.2
+  },
+  "graph_settings": {
+    "center_node_id": 0,
+    "max_slots_per_branch": 20
+  },
+  "vbs_agents": [
+    {
+      "id": 0,
+      "capacity": 50,
+      "coverage_radius": 12.0
+    },
+    {
+      "id": 1,
+      "capacity": 50,
+      "coverage_radius": 12.0
+    },
+    {
+      "id": 2,
+      "capacity": 50,
+      "coverage_radius": 12.0
+    },
+    {
+      "id": 3,
+      "capacity": 50,
+      "coverage_radius": 12.0
+    },
+    {
+      "id": 4,
+      "capacity": 50,
+      "coverage_radius": 12.0
+    }
+  ],
+  "fbs_agents": [
+    {
+      "id": 5,
+      "host_vbs_id": 0,
+      "capacity": 200,
+      "coverage_radius": 25.0,
+      "maximum_distance": 30.0
+    },
+    {
+      "id": 6,
+      "host_vbs_id": 1,
+      "capacity": 200,
+      "coverage_radius": 25.0,
+      "maximum_distance": 30.0
+    },
+    {
+      "id": 7,
+      "host_vbs_id": 2,
+      "capacity": 200,
+      "coverage_radius": 25.0,
+      "maximum_distance": 30.0
+    },
+    {
+      "id": 8,
+      "host_vbs_id": 3,
+      "capacity": 200,
+      "coverage_radius": 25.0,
+      "maximum_distance": 30.0
+    },
+    {
+      "id": 9,
+      "host_vbs_id": 4,
+      "capacity": 200,
+      "coverage_radius": 25.0,
+      "maximum_distance": 30.0
+    }
+  ],
+  "hyperparameters": {
+    "learning_rate": 0.0003,
+    "ppo_epochs": 4,
+    "batch_size": 64,
+    "clip_coef": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "overlap_penalty_weight": 0.2,
+    "critic_arch": "attention"
+  },
+  "experiment_metadata": {
+    "pair_count": 5,
+    "total_agents": 10,
+    "generator": "tools/generate_scaling_configs.py",
+    "termination_goal_override": 0.99,
+    "note": "Only agent count/IDs differ from the selected base configuration."
+  }
+}
