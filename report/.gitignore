@@ -1,0 +1,20 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.ist
+*.acr
+*.acn
+*.alg
+*.lof
+*.lot
+*.out
+*.toc
+*.log
+*.pdf
+*.synctex.gz
+*.xdv
