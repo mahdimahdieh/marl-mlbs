@@ -2,3 +2,30 @@ models/*
 runs/*
 __pycache__/
 *.pyc
+
+# Presentation is a local delivery artifact and is intentionally not versioned.
+presentation/
+
+# TeX/LaTeX intermediate build files (applies to reports and future documents).
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.ist
+*.acr
+*.acn
+*.alg
+*.lof
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
