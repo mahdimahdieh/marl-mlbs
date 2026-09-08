@@ -1,0 +1,171 @@
+\appendix
+\chapter{ساختار مخزن و نمونه‌های پیاده‌سازی}
+
+\section{نمای درختی مخزن}
+شکل \ref{fig:repo-tree} ساختار واقعی بخش‌های اجرایی، پیکربندی، آزمون، نمایش و گزارش را نشان می‌دهد.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.94\textwidth}
+\begin{latin}
+% قالب dirtree: عدد پس از نقطه سطح گره است و هر گره باید با نقطه پایان یابد.
+% اندازه‌ی کوچک‌تر فقط برای جاگیری کامل درخت و کپشن در یک صفحه اعمال می‌شود.
+\setstretch{0.78}
+\renewcommand*\DTstyle{\ttfamily\scriptsize}
+\DTbaselineskip=8.2pt
+\dirtree{%
+.1 \texttt{mlbs-marl/}.
+.2 \texttt{core/}.
+.3 \texttt{entities/agents.py}.
+.3 \texttt{interfaces/}.
+.4 \texttt{graph\_engine\_abc.py}.
+.4 \texttt{network\_sim\_abc.py}.
+.4 \texttt{tracking\_abc.py}.
+.2 \texttt{infrastructure/}.
+.3 \texttt{graph/networkx\_engine.py}.
+.3 \texttt{simulation/pywisim\_adapter.py}.
+.3 \texttt{tracking/tensorboard\_tracker.py}.
+.3 \texttt{training/determinism.py}.
+.2 \texttt{rl/}.
+.3 \texttt{agents/ppo\_module.py}.
+.3 \texttt{envs/pettingzoo\_env.py}.
+.3 \texttt{envs/reward\_normalizer.py}.
+.2 \texttt{visualization/}.
+.3 \texttt{pygame\_renderer.py}.
+.2 \texttt{config/}.
+.3 \texttt{graph\_map.json}.
+.3 \texttt{simulation\_config.json}.
+.3 \texttt{report\_experiment\_matrix.json}.
+.3 \texttt{scaling/scale\_\{2..7\}\_pairs.json}.
+.2 \texttt{tools/}.
+.3 \texttt{ceiling\_probe.py}.
+.3 \texttt{offline\_critic\_eval.py}.
+.3 \texttt{ab\_compare.py}.
+.3 \texttt{generate\_scaling\_configs.py}.
+.3 \texttt{train\_experiment\_matrix.py}.
+.2 \texttt{tests/}.
+.3 \texttt{test\_pettingzoo\_env*.py}.
+.3 \texttt{test\_reward*.py}.
+.3 \texttt{test\_critic*.py}.
+.3 \texttt{test\_attention\_critic.py}.
+.3 \texttt{test\_ppo\_stability\_controls.py}.
+.3 \texttt{test\_goal\_reachability.py}.
+.3 \texttt{test\_networkx\_engine.py}.
+.3 \texttt{test\_rollout\_diagnostics.py}.
+.3 \texttt{test\_station.py}.
+.2 \texttt{report/}.
+.3 \texttt{report-main.tex}.
+.3 \texttt{references.bib}.
+.3 \texttt{generate\_ch4\_figures.py}.
+.3 \texttt{chapters/}.
+.3 \texttt{figures/}.
+.3 \texttt{resources/}.
+.2 \texttt{main.py}.
+.2 \texttt{inference.py}.
+}
+\end{latin}
+\end{minipage}
+\caption[ساختار فایل‌های اصلی مخزن]{ساختار درختی ماژول‌های اصلی مخزن؛ فایل‌های موقت، وزن‌های مدل و خروجی‌های تولیدشده برای خوانایی حذف شده‌اند.}
+\label{fig:repo-tree}
+\end{figure}
+
+\section{نقش لایه‌ها و ماژول‌های اصلی}
+فایل \lr{core/entities/agents.py} موجودیت‌های دامنه را تعریف می‌کند: مشخصات ظرفیت و شعاع \gls{VBS}، ویژگی‌های مهار و آفست \gls{FBS} و مدیر ثبت عامل‌ها. رابط‌های پوشه‌ی \lr{core/interfaces} قرارداد موتور گراف، شبیه‌ساز شبکه و ثبت‌کننده‌ی معیارها را از پیاده‌سازی جدا می‌کنند. بنابراین محیط یادگیری به یک کتابخانه‌ی گراف یا ابزار رهگیری خاص وابسته نیست.
+
+در لایه‌ی زیرساخت، \lr{networkx\_engine.py} بارگذاری گراف، ابعاد نقشه و درون‌یابی مختصات روی یال را پیاده می‌کند. \lr{pywisim\_adapter.py} در نسخه‌ی جاری محاسبه‌ی برداری و سریع فاصله و ماتریس پوشش را فراهم می‌سازد و محل اتصال آینده به موتور کامل \lr{PyWiSim} است. \lr{tensorboard\_tracker.py} معیارهای آموزش را با هزینه‌ی ورودی/خروجی کنترل‌شده ثبت می‌کند و \lr{determinism.py} مقدار \lr{seed} کتابخانه‌ها و تنظیمات اجرای قطعی را قفل می‌کند.
+
+فایل \lr{pettingzoo\_env.py} مرکز منطق محیط است: فضاهای مشاهده و کنش، اعمال کنش مطلق، محاسبه‌ی مختصات، حسگرهای جهت‌دار، پوشش، پاداش، پایان و قطع زمانی در آن قرار دارند. مقیاس‌گذار ایستا در فایل مستقلی با نام \lr{reward\_normalizer.py} قرار دارد. فایل \lr{ppo\_module.py} بازیگران نوعی، منتقدهای \lr{Deep Sets} و توجهی سه‌سر، نمونه‌گیری کنش و به‌روزرسانی‌های \gls{PPO} را در بر می‌گیرد.
+
+فایل \lr{main.py} پیکربندی را به اشیای اجرایی تبدیل و حلقه‌ی آموزش را هماهنگ می‌کند. ترتیب تصمیم \gls{VBS} و \gls{FBS}، ساخت بافرهای جدا، محاسبه‌ی \gls{GAE}، به‌روزرسانی بازیگر و منتقد، اعتبارسنجی، ذخیره‌ی بهترین مدل و توقف زودهنگام در این فایل انجام می‌شود. \lr{inference.py} وزن‌های ذخیره‌شده را برای ارزیابی قطعی و نمایش شبیه‌ساز بارگذاری می‌کند.
+
+پیکربندی پایه، مشخصات محیط، عامل‌ها و هایپرپارامترها را نگه می‌دارد و \lr{graph\_map.json} توپولوژی نقشه را تعریف می‌کند. فایل ماتریس گزارش، \lr{seed}ها، تعداد اپیزود، مجموعه‌های اعتبارسنجی و آزمون و مقیاس‌های مورد نیاز فصل چهارم را منجمد می‌کند. پیکربندی‌های پوشه‌ی \lr{scaling} به‌صورت ماشینی ساخته شده‌اند تا جز تعداد و شناسه‌ی عامل‌ها، سایر شرایط یکسان بمانند.
+
+\begin{table}[H]\centering\caption{ابزارهای مستقل ارزیابی و تولید آزمایش}\label{tab:appendix-tools}\small
+\begin{tabular}{|p{.32\textwidth}|p{.48\textwidth}|}\hline
+\textbf{ابزار}&\textbf{نقش}\\\hline
+\lr{generate\_scaling\_configs.py}&تولید کنترل‌شده‌ی پیکربندی‌های دو تا هفت زوج\\\hline
+\lr{train\_experiment\_matrix.py}&اجرای ترتیبی، ازسرگیری، انتخاب نقطه و ارزیابی $100$ \lr{seed}\\\hline
+\lr{ceiling\_probe.py}&جست‌وجوی حریصانه‌ی استقرار و آزمون امکان‌پذیری هدف\\\hline
+\lr{offline\_critic\_eval.py}&مقایسه‌ی منتقدها روی بازگشت‌های ثبت‌شده و داده‌ی کنارگذاشته‌شده\\\hline
+\lr{ab\_compare.py}&مقایسه‌ی زوجی دو تنظیم تحت \lr{seed}های مشترک\\\hline
+\lr{generate\_ch4\_figures.py}&تولید نمودارهای فصل نتایج از فایل‌های خام \lr{JSON}\\\hline
+\end{tabular}\end{table}
+
+پوشه‌ی \lr{tests} قراردادهای پرخطر را پوشش می‌دهد. آزمون‌های محیط ابعاد و رفتار رابط موازی را کنترل می‌کنند؛ آزمون کنش \gls{VBS} مطلق بودن حرکت را تضمین می‌کند؛ آزمون محلی بودن مشاهده از نشت حالت سراسری جلوگیری می‌کند؛ آزمون‌های پاداش ایستایی، پاداش سرعت و بوت‌استرپ قطع زمانی را می‌سنجند؛ و آزمون‌های منتقد شکل سه خروجی، رابطه‌ی مهار و پایداری به‌روزرسانی را بررسی می‌کنند. آزمون سقف نیز مانع انتخاب هدفی بالاتر از استقرار یافت‌شده‌ی ابزار هندسی می‌شود.
+
+جدول \ref{tab:appendix-tools} نقش ابزارهای مستقل آزمایش و ارزیابی را جمع‌بندی می‌کند.
+
+\section{پیش‌نمایش خالص موقعیت میزبان}
+قطعه‌کد \ref{lst:preview-vbs} از محیط نهایی استخراج شده است. تابع هیچ حالتی را تغییر نمی‌دهد و دقیقاً از همان رمزگشایی کنش و درون‌یابی‌ای استفاده می‌کند که در انتقال واقعی به کار می‌رود. اسلات صفر به مرکز نگاشت و سایر اسلات‌ها با نسبت مسیر طی‌شده روی شاخه محاسبه می‌شوند.
+
+\begin{latin}
+\begin{lstlisting}[language=Python,caption={
+		\rl{
+			پیش‌نمایش مختصات آینده‌ی خودروی میزبان}}
+			,label={lst:preview-vbs}]
+def preview_vbs_world_coords(
+    self, vbs_agent_id: str, action: int
+) -> Tuple[float, float]:
+    """Pure preview: no environment-state mutation."""
+    branch_id, slot_index = self._decode_vbs_action(int(action))
+    if slot_index == 0:
+        return self.graph_engine.get_edge_coordinates(0, 1, 0.0)
+    traveled = slot_index / self.max_slot_per_branch
+    return self.graph_engine.get_edge_coordinates(
+        0, branch_id, traveled
+    )
+\end{lstlisting}
+\end{latin}
+
+خروجی تابع پیش از تصمیم پرنده به تابع افزودن مشاهده داده می‌شود. این تابع یک کپی از بردار \lr{observation} می‌سازد و دو جایگاه مختصات آینده را پس از نرمال‌سازی بازنویسی می‌کند. استفاده از کپی، تغییر ناخواسته‌ی مشاهده‌ی ذخیره‌شده را مانع می‌شود. چون پیش‌نمایش و انتقال واقعی مسیر محاسباتی مشترک دارند، اختلاف تدریجی میان مدل ادراکی پرنده و فیزیک محیط رخ نمی‌دهد.
+
+\begin{latin}
+\begin{lstlisting}[language=Python,caption={\rl{
+		تزریق پیش‌نمایش در \lr{observation} محلی پرنده
+	}},label={lst:augment-fbs}]
+def augment_fbs_obs(self, obs_row, next_x, next_y):
+    next_x_norm = np.clip(next_x / self.map_dim[0], 0.0, 1.0)
+    next_y_norm = np.clip(next_y / self.map_dim[1], 0.0, 1.0)
+    out = obs_row.copy()
+    out[9] = next_x_norm
+    out[10] = next_y_norm
+    return out
+\end{lstlisting}
+\end{latin}
+
+\section{
+	\LR{Forward Pass}
+	 منتقد سه‌سر}
+قطعه‌کد \ref{lst:critic-forward} هسته‌ی گذر رو به جلوی منتقد مجموعه‌ای را نشان می‌دهد. هر نوع عامل جداگانه رمزگذاری می‌شود. در صورت وجود نگاشت میزبان، نمایش هر پرنده با نمایش خودروی متناظر ترکیب و سپس پالایش می‌شود. تجمیع میانگین و بیشینه، نمایش تیمی مستقل از ترتیب ردیف عامل‌ها می‌سازد. در پایان، متن تیم به هر نمایش محلی متصل می‌شود تا سرهای عامل‌محور یک مقدار برای هر عامل بسازند.
+
+\begin{latin}
+\begin{lstlisting}[language=Python,caption={\rl{گذر رو به جلوی منتقد مرکزی سه‌سر}},label={lst:critic-forward}]
+def forward(self, vbs_feats, fbs_feats, global_extra,
+            fbs_host_vbs_indices=None):
+    v = self.vbs_encoder(vbs_feats)
+    f = self.fbs_encoder(fbs_feats)
+
+    if fbs_host_vbs_indices is not None:
+        host_idx = torch.as_tensor(
+            fbs_host_vbs_indices, dtype=torch.long, device=v.device
+        )
+        host_v = v[:, host_idx]
+        f = self.fbs_relational_net(torch.cat([f, host_v], dim=-1))
+
+    v_pool = torch.cat([v.mean(1), v.max(1).values], dim=-1)
+    f_pool = torch.cat([f.mean(1), f.max(1).values], dim=-1)
+    h = self.trunk(torch.cat([v_pool, f_pool, global_extra], dim=-1))
+
+    h_v = h.unsqueeze(1).expand(-1, v.shape[1], -1)
+    h_f = h.unsqueeze(1).expand(-1, f.shape[1], -1)
+    vbs_values = self.vbs_head(torch.cat([v, h_v], -1)).squeeze(-1)
+    fbs_values = self.fbs_head(torch.cat([f, h_f], -1)).squeeze(-1)
+    return {
+        "team": self.team_head(h),
+        "vbs": vbs_values,
+        "fbs": fbs_values,
+    }
+\end{lstlisting}
+\end{latin}
+
+منتقد توجهی همین قرارداد خروجی را حفظ می‌کند و مدیر \gls{PPO} از نوع معماری مستقل می‌ماند. تفاوت آن است که نمایش عامل‌ها به‌صورت توکن وارد توجه چندسری می‌شود و برای جفت‌های واقعی میزبان--وابسته یک سوگیری آموختنی به نمره‌ی توجه افزوده می‌شود. ثابت ماندن امضای تابع و کلیدهای خروجی امکان مقایسه‌ی منصفانه و تعویض معماری از طریق پیکربندی را فراهم می‌سازد.
