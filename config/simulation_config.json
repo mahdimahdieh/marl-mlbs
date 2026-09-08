@@ -13,27 +13,27 @@
     "vbs_agents": [
         {
             "id": 0,
-            "capacity": 20,
+            "capacity": 50,
             "coverage_radius": 12.0
         },
         {
             "id": 1,
-            "capacity": 20,
+            "capacity": 50,
             "coverage_radius": 12.0
         },
                 {
             "id": 2,
-            "capacity": 20,
+            "capacity": 50,
             "coverage_radius": 12.0
         },
                 {
             "id": 3,
-            "capacity": 20,
+            "capacity": 50,
             "coverage_radius": 12.0
         },
                 {
             "id": 4,
-            "capacity": 20,
+            "capacity": 50,
             "coverage_radius": 12.0
         }
     ],
@@ -41,35 +41,35 @@
         {
             "id": 5,
             "host_vbs_id": 0,
-            "capacity": 20,
+            "capacity": 200,
             "coverage_radius": 25.0,
             "maximum_distance": 30.0
         },
         {
             "id": 6,
             "host_vbs_id": 1,
-            "capacity": 20,
+            "capacity": 200,
             "coverage_radius": 25.0,
             "maximum_distance": 30.0
         },
         {
             "id": 7,
             "host_vbs_id": 2,
-            "capacity": 20,
+            "capacity": 200,
             "coverage_radius": 25.0,
             "maximum_distance": 30.0
         },
         {
             "id": 8,
             "host_vbs_id": 3,
-            "capacity": 20,
+            "capacity": 200,
             "coverage_radius": 25.0,
             "maximum_distance": 30.0
         },
                 {
             "id": 9,
             "host_vbs_id": 4,
-            "capacity": 20,
+            "capacity": 200,
             "coverage_radius": 25.0,
             "maximum_distance": 30.0
         }

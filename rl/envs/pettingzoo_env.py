@@ -195,8 +195,8 @@ class CoverageParallelEnv(ParallelEnv):
         # [0, 1] values, so reward stays positive and monotonic in coverage.
         # Tune the weights as hyperparameters if the graph layout changes.
         REWARD_SCALE = 1.0          # Scales reward to [≈-7.3, ≈10.4] — stable for PPO clip=0.2
-        MARGINAL_WEIGHT = 0.65      # Individual Shapley-value approximation
-        TEAM_WEIGHT = 0.15          # Shared cooperative gradient
+        MARGINAL_WEIGHT = 0.25      # Individual Shapley-value approximation
+        TEAM_WEIGHT = 0.50          # Shared cooperative gradient
 
         rewards = {}
         for i, agent_id in enumerate(self.agents):
