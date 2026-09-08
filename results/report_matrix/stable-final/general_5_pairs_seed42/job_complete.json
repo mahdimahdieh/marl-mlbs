@@ -1,0 +1,79 @@
+{
+  "completed_at_utc": "2026-09-05T12:36:44.418209+00:00",
+  "run_dir": "models/report_matrix/stable-final/general_5_pairs_seed42/20260905-153923",
+  "checkpoint": "models/report_matrix/stable-final/general_5_pairs_seed42/20260905-153923/selected_checkpoint",
+  "checkpoint_selection": {
+    "selection_metric": "mean deterministic coverage on the validation seed set",
+    "selected_episode": 800,
+    "selected_score": 0.8871499999999999,
+    "validation_history": [
+      {
+        "episode": 100,
+        "coverage": 0.37015,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 200,
+        "coverage": 0.4769,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 300,
+        "coverage": 0.55095,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 400,
+        "coverage": 0.76945,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 500,
+        "coverage": 0.7847500000000001,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 600,
+        "coverage": 0.7865,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 700,
+        "coverage": 0.8853,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 800,
+        "coverage": 0.8871499999999999,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 900,
+        "coverage": 0.859,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1000,
+        "coverage": 0.84175,
+        "seed_start": 8000,
+        "episodes": 20
+      },
+      {
+        "episode": 1100,
+        "coverage": 0.8332500000000002,
+        "seed_start": 8000,
+        "episodes": 20
+      }
+    ]
+  },
+  "unseen_summary": "results/report_matrix/stable-final/general_5_pairs_seed42/unseen_100.json"
+}
