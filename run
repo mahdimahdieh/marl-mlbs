@@ -4,7 +4,7 @@
 #  using the SAME config each model was trained with.
 #
 #  Interpreter: /media/code/coverage-ppo/gym/bin/python
-#  Every command below is run from the project root:  /media/code/mlbs-marl
+#  Every command below is run from the project root:  /media/code/mlbs-marl-legacy
 #
 #  Output modes used by inference.py:
 #    * Graphical window      : omit --headless
