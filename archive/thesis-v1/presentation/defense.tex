@@ -1,0 +1,272 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Berlin}
+\usepackage{amsmath,amssymb,array,graphicx,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[extrafootnotefeatures]{xepersian}
+\settextfont[Scale=1.06]{Yas}
+\setlatintextfont[AutoFakeBold=2,AutoFakeSlant=0.2]{Times New Roman}
+\setdigitfont[Scale=1.06]{Yas}
+\linespread{1.20}\selectfont
+\setlength{\parskip}{.45em}
+
+\definecolor{UniBlue}{RGB}{22,59,87}
+\definecolor{UniLight}{RGB}{228,238,245}
+\definecolor{UniGold}{RGB}{190,142,31}
+\definecolor{UniRed}{RGB}{145,49,45}
+\setbeamercolor{structure}{fg=UniBlue}
+\setbeamercolor{palette primary}{fg=white,bg=UniBlue}
+\setbeamercolor{palette secondary}{fg=white,bg=UniBlue!88!black}
+\setbeamercolor{palette tertiary}{fg=white,bg=UniBlue!75!black}
+\setbeamercolor{palette quaternary}{fg=white,bg=UniBlue}
+\setbeamercolor{frametitle}{fg=white,bg=UniBlue}
+\setbeamercolor{title}{fg=UniBlue}
+\setbeamercolor{block title}{fg=white,bg=UniBlue}
+\setbeamercolor{block body}{fg=black,bg=UniLight}
+\setbeamercolor{alerted text}{fg=UniRed}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
+\setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber\,/\,\inserttotalframenumber\hspace{1.4em}\vspace{.8em}}
+\newcommand{\en}[1]{\lr{#1}}
+\newcommand{\src}[1]{\par\vfill\hfill{\color{black!50}\scriptsize #1}}
+\newcommand{\warn}[1]{\textcolor{UniRed}{\textbf{#1}}}
+\newcommand{\stat}[2]{\begin{center}\textcolor{UniBlue}{\fontsize{20}{24}\selectfont\textbf{\en{#1}}}\\[-1mm]\small #2\end{center}}
+\title[جایابی ایستگاه‌های پایه]{شبیه‌سازی و بهینه‌سازی جایابی ایستگاه‌های پایه‌ی چندسطحی با یادگیری تقویتی}
+\author[پروژه‌ی کارشناسی]{نام دانشجو}
+\institute{دانشگاه اصفهان، دانشکده‌ی مهندسی کامپیوتر}
+\date[۱۴۰۵--۱۴۰۴]{سال تحصیلی ۱۴۰۴--۱۴۰۵}
+\begin{document}
+
+\begin{frame}[plain]
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.22\textwidth}\centering\includegraphics[width=.78\linewidth]{../report/assets/uni_logo.pdf}\end{column}
+\begin{column}{.73\textwidth}
+{\LARGE\bfseries شبیه‌سازی و بهینه‌سازی جایابی ایستگاه‌های پایه‌ی چندسطحی با یادگیری تقویتی\par}
+\vspace{4mm}{\large پروژه‌ی کارشناسی مهندسی کامپیوتر\par}\vspace{4mm}
+\textcolor{UniGold}{\rule{.92\linewidth}{1.1pt}}\par\vspace{4mm}
+{\normalsize دانشجو: نام دانشجو \qquad استاد راهنما: نام استاد\par}
+{\small دانشگاه اصفهان، دانشکده‌ی مهندسی کامپیوتر\par}
+{\small سال تحصیلی ۱۴۰۴--۱۴۰۵\par}
+\end{column}\end{columns}
+\end{frame}
+
+\section{مسئله}
+\begin{frame}{تقاضای موقت، جایابی پویا می‌خواهد}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.48\textwidth}\centering\includegraphics[width=.94\linewidth,height=.58\textheight,keepaspectratio]{../report/figures/VBS.jpg}\end{column}
+\begin{column}{.46\textwidth}
+در بحران یا رویداد پرتراکم، محل تقاضا از قبل معلوم نیست و زیرساخت ثابت به‌تنهایی پاسخ‌گو نیست.
+\begin{itemize}
+\item \en{VBS} توان و بک‌هاول را جابه‌جا می‌کند.
+\item \en{FBS} پوشش را پیرامون خودروی میزبان گسترش می‌دهد.
+\item مسئله، انتخاب هماهنگ محل این عامل‌هاست.
+\end{itemize}
+\end{column}\end{columns}\src{گزارش پروژه، فصل ۱}\end{frame}
+
+\begin{frame}{پوشش، نسبت کاربران یکتای داخل شعاع است}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}
+\[C(s,a)=\frac{\left|\bigcup_i U_i(s,a_i)\right|}{|U|}\]
+$U_i$ مجموعه‌ی کاربرانی است که عامل $i$ در شعاع خود پوشش می‌دهد. کاربر مشترک فقط یک بار شمرده می‌شود.
+\end{column}
+\begin{column}{.41\textwidth}\begin{block}{دامنه‌ی مدل}\begin{itemize}
+\item جایابی دوبعدی و گسسته
+\item کاربران نقطه‌ای با توزیع مشخص
+\item پوشش هندسی مبتنی بر فاصله
+\end{itemize}\end{block}
+\warn{این معیار، تضمین SINR یا کیفیت سرویس میدانی نیست.}\end{column}
+\end{columns}\src{گزارش پروژه، بخش‌های ۱.۱ و ۳.۶}\end{frame}
+
+\begin{frame}{وابستگی عامل‌ها، مسئله را چندعامله می‌کند}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}\begin{block}{خودرو}\en{VBS} فقط مقصدهای گسسته‌ی روی گراف جاده را انتخاب می‌کند.\end{block}
+\begin{block}{پرنده}\en{FBS} با موقعیت خودروی میزبان و آفست محلی آن تعریف می‌شود.\end{block}\end{column}
+\begin{column}{.48\textwidth}\begin{block}{هم‌پوشانی}چند عامل می‌توانند کاربر یکسانی را پوشش دهند.\end{block}
+\begin{block}{یادگیری هم‌زمان}تغییر سیاست یک عامل، گذار و پاداش عامل‌های دیگر را عوض می‌کند.\end{block}\end{column}
+\end{columns}\vspace{3mm}\centering\large صورت‌بندی مناسب، یک بازی تصادفی با مشاهده‌ی جزئی است.\src{گزارش پروژه، فصل‌های ۲ و ۳}\end{frame}
+
+\section{روش}
+\begin{frame}{CTDE آموزش هماهنگ و اجرای محلی را کنار هم می‌گذارد}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.56\textwidth}\centering
+\begin{tikzpicture}[>=Latex,node distance=15mm,b/.style={draw=UniBlue,rounded corners,fill=UniLight,minimum width=28mm,minimum height=10mm,align=center,font=\small}]
+\node[b](o){مشاهده‌ی محلی};\node[b,right=of o](a){بازیگر\\\en{VBS/FBS}};\node[b,right=of a](u){کنش};
+\draw[->,thick,UniBlue](o)--(a)--(u);
+\node[b,below=15mm of a,minimum width=43mm](c){منتقد مرکزی\\حالت تیم + رابطه‌ی مهار};
+\draw[->,thick,UniBlue](o.south)|-(c.west);
+\node[font=\scriptsize,below=3mm of u]{فقط در اجرا};\node[font=\scriptsize,below=3mm of c]{فقط در آموزش};
+\end{tikzpicture}\end{column}
+\begin{column}{.40\textwidth}بازیگر فقط اطلاعاتی را می‌بیند که هنگام استقرار واقعاً در دسترس است.
+\vspace{3mm}
+منتقد در آموزش اطلاعات کامل‌تری دارد تا تخمین ارزش و مزیت کم‌واریانس‌تر شود.\end{column}
+\end{columns}\src{گزارش پروژه، بخش ۲.۴}\end{frame}
+
+\begin{frame}{PPO با به‌روزرسانی محدود، سیاست را تغییر می‌دهد}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.57\textwidth}\[r_t(\theta)=\frac{\pi_\theta(a_t\mid o_t)}{\pi_{\theta_{old}}(a_t\mid o_t)}\]
+\[L^{clip}=\mathbb{E}\left[\min\left(r_tA_t,\operatorname{clip}(r_t,1-\epsilon,1+\epsilon)A_t\right)\right]\]\end{column}
+\begin{column}{.38\textwidth}اگر سیاست جدید بیش از حد از سیاست قبلی دور شود، کلیپ، به‌روزرسانی را محدود می‌کند.
+\begin{itemize}\item $\epsilon=0.20$\item $\gamma=0.99$\item $\lambda=0.95$ در \en{GAE}\end{itemize}\end{column}
+\end{columns}\src{گزارش پروژه، بخش ۳.۸}\end{frame}
+
+\begin{frame}{کنش مطلق، چرخه‌ی حرکت خودرو را حذف کرد}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.48\textwidth}\centering\begin{tikzpicture}[scale=.72]
+\coordinate(O)at(0,0);\coordinate(A)at(3.4,1.8);\coordinate(B)at(-3.4,1.8);\coordinate(C)at(0,-3.2);
+\draw[line width=2pt,UniBlue](O)--(A)(O)--(B)(O)--(C);
+\foreach\t in{.2,.4,.6,.8,1}{\filldraw[fill=white,draw=UniBlue]($(O)!\t!(A)$)circle(2.2pt);\filldraw[fill=white,draw=UniBlue]($(O)!\t!(B)$)circle(2.2pt);\filldraw[fill=white,draw=UniBlue]($(O)!\t!(C)$)circle(2.2pt);}
+\fill[UniGold](O)circle(3pt);\node[below]at(0,-3.65){هر گره یک مقصد معتبر است};\end{tikzpicture}\end{column}
+\begin{column}{.47\textwidth}کنش نسبی به موقعیت قبلی وابسته بود و چرخه‌ی رفت‌وبرگشت ایجاد می‌کرد.
+\vspace{3mm}
+در طراحی نهایی، هر کنش یک \en{branch--slot} و یک مقصد نهایی مشخص می‌کند.
+\vspace{3mm}
+آزمون رگرسیون، استقلال مقصد از موقعیت قبلی را کنترل می‌کند.\end{column}
+\end{columns}\src{گزارش پروژه، بخش ۳.۴}\end{frame}
+
+\begin{frame}{حسگر هشت‌جهته، تقارن هندسی را حفظ می‌کند}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.43\textwidth}\centering\begin{tikzpicture}[scale=.72]
+\foreach\a in{0,45,...,315}{\draw[gray!65](0,0)--(\a:2.1);}\draw[gray!65](0,0)circle(2.1);\fill[UniGold](0,0)circle(3pt);\fill[UniBlue](45:1.35)circle(4pt);\fill[UniBlue](225:1.35)circle(4pt);\node[below]at(0,-2.55){دو خوشه در جهت‌های مخالف};\end{tikzpicture}\end{column}
+\begin{column}{.52\textwidth}بردار میانگین برای دو خوشه‌ی هم‌اندازه و متقابل، نزدیک صفر می‌شود و جهت را از دست می‌دهد.
+\vspace{3mm}
+مشاهده‌ی نهایی، تراکم کاربران پوشش‌داده‌نشده را در هشت جهت گزارش می‌کند.
+\vspace{3mm}
+شناسه‌ی عامل نیز به عامل‌های هم‌نوع اجازه می‌دهد نقش‌های متفاوت بگیرند.\end{column}
+\end{columns}\src{گزارش پروژه، بخش ۳.۵}\end{frame}
+
+\begin{frame}{پاداش، پوشش تازه را از هم‌پوشانی جدا می‌کند}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}\[m_i=C-C_{-i}\]\[r_i=m_i+0.50C-0.20o_i+B\]
+$m_i$ سهم حاشیه‌ای عامل و $o_i$ نسبت هم‌پوشانی آن است.\end{column}
+\begin{column}{.41\textwidth}\begin{itemize}\item $C$ همه‌ی عامل‌ها را به هدف تیمی وصل می‌کند.\item $m_i$ عاملِ پوشش‌دهنده‌ی کاربر جدید را پاداش می‌دهد.\item $o_i$ استقرار تکراری را نامطلوب می‌کند.\end{itemize}\warn{مدل با پوشش اعتبارسنجی انتخاب شد، نه با پاداش آموزش.}\end{column}
+\end{columns}\src{گزارش پروژه، بخش ۳.۶}\end{frame}
+
+\begin{frame}{منتقد برای تیم و هر نوع عامل ارزش جداگانه می‌سازد}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.50\textwidth}\centering\begin{tikzpicture}[>=Latex,node distance=12mm,b/.style={draw=UniBlue,rounded corners,fill=UniLight,minimum width=29mm,minimum height=10mm,align=center,font=\small},h/.style={draw=UniGold,rounded corners,fill=UniGold!15,minimum width=23mm,minimum height=8mm,align=center,font=\small}]
+\node[b](x){رمزگذار مشترک\\و زمینه‌ی تیم};\node[h,right=of x,yshift=10mm](t){$V_{team}$};\node[h,right=of x](v){$V_{VBS,i}$};\node[h,right=of x,yshift=-10mm](f){$V_{FBS,j}$};\draw[->,thick,UniBlue](x)--(t);\draw[->,thick,UniBlue](x)--(v);\draw[->,thick,UniBlue](x)--(f);\end{tikzpicture}\end{column}
+\begin{column}{.45\textwidth}پاداش عامل‌ها یکسان نیست: هر عامل سهم حاشیه‌ای و هم‌پوشانی خودش را دارد.
+\vspace{3mm}
+پس خط مبنای VBS و FBS باید بازگشت همان عامل را تخمین بزند؛ سر تیم نیز بازگشت مشترک را نگه می‌دارد.
+\vspace{3mm}
+این سه سر، سه سیاست مستقل نیستند و فقط هنگام آموزش استفاده می‌شوند.\end{column}
+\end{columns}\src{گزارش پروژه، بخش‌های ۳.۷ و ۳.۸}\end{frame}
+
+\begin{frame}{مدل با اعتبارسنجی انتخاب شد، نه با آخرین اپیزود}
+\centering\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{|>{\raggedleft\arraybackslash}p{.28\textwidth}|>{\centering\arraybackslash}p{.25\textwidth}|>{\raggedright\arraybackslash}p{.32\textwidth}|}\hline
+\textbf{مرحله}&\textbf{داده}&\textbf{کاربرد}\\\hline
+آموزش عمومی&توزیع متغیر کاربران&یادگیری سیاست جایابی\\\hline
+اعتبارسنجی قطعی&\en{20} seed ثابت&انتخاب بهترین checkpoint هر \en{100} اپیزود\\\hline
+آزمون نهایی&\en{100} seed ندیده&گزارش پوشش و نرخ عبور\\\hline
+تکرار مستقل&seedهای \en{42, 142, 242}&سنجش حساسیت به seed آموزش\\\hline
+\end{tabular}\vspace{5mm}
+هدف پایان \en{0.99} بود؛ بنابراین ارزیابی‌های پنج‌زوجی در گام \en{100} قطع زمانی شدند.\src{گزارش پروژه، جدول ۴.۱}\end{frame}
+
+\section{ارزیابی}
+\begin{frame}{آزمون‌های خودکار، قراردادهای حساس محیط را کنترل کردند}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.42\textwidth}\centering\includegraphics[width=.94\linewidth]{../report/figures/pytest.png}\end{column}
+\begin{column}{.53\textwidth}\renewcommand{\arraystretch}{1.08}\scriptsize\begin{tabular}{|p{.28\linewidth}|p{.47\linewidth}|}\hline
+\textbf{خطر}&\textbf{آنچه آزمون شد}\\\hline
+حرکت خودرو&کنش مطلق و مقصد مستقل از حالت قبلی\\\hline
+پاداش&برابری پاداش برای seed و کنش یکسان\\\hline
+قطع زمانی&بوت‌استرپ با ارزش ناصفر حالت پایانی\\\hline
+مشاهده&نبود اطلاعات سراسری در ورودی بازیگر\\\hline
+\end{tabular}\end{column}
+\end{columns}\src{گزارش پروژه، بخش ۴.۳}\end{frame}
+
+\begin{frame}{پوشش اعتبارسنجی در بعضی اجراها پس از قله افت کرد}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.58\textwidth}\centering\includegraphics[width=.98\linewidth]{../report/figures/ch4_validation_history.pdf}\end{column}
+\begin{column}{.37\textwidth}برای seed \en{42}، بهترین پوشش اعتبارسنجی در اپیزود \en{800} برابر \en{88.715\%} بود.
+\vspace{3mm}
+سپس پوشش به \en{85.900\%}، \en{84.175\%} و \en{83.325\%} رسید.
+\vspace{3mm}
+این رفتار، پس‌رفت پس از قله است؛ نه اثبات واگرایی عددی. انتخاب بهترین checkpoint برای همین وضعیت انجام شد.\end{column}
+\end{columns}\src{گزارش پروژه، شکل ۴.۵؛ validation history مدل عمومی seed 42}\end{frame}
+
+\begin{frame}{آموزش عمومی در داده‌ی ندیده بهتر عمل کرد}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.58\textwidth}\centering\includegraphics[width=.98\linewidth]{../report/figures/ch4_generalization.pdf}\end{column}
+\begin{column}{.37\textwidth}\stat{89.04\%}{میانگین سه اجرای عمومی روی \en{300} ارزیابی}\stat{+1.76}{واحد درصد نسبت به مدل آموزش‌دیده روی یک seed ثابت}مقایسه روی seedهای آزمون مشترک انجام شد.\end{column}
+\end{columns}\src{گزارش پروژه، جدول ۴.۵ و شکل ۴.۷}\end{frame}
+
+\begin{frame}{هفت زوج، پوشش بالای ۹۵ درصد را در همه‌ی سناریوها حفظ کرد}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.54\textwidth}\centering\includegraphics[width=.98\linewidth]{../report/figures/ch4_scalability.pdf}\end{column}
+\begin{column}{.42\textwidth}\renewcommand{\arraystretch}{1.3}\scriptsize\begin{tabular}{|c|c|c|c|}\hline
+\textbf{زوج}&\textbf{میانگین پوشش}&$P(C\ge .90)$&$P(C\ge .95)$\\\hline
+\en{5}&\en{89.035\%}&\en{20\%}&\en{0\%}\\\hline
+\en{6}&\en{92.706\%}&\en{68\%}&\en{39\%}\\\hline
+\en{7}&\en{97.660\%}&\en{100\%}&\en{100\%}\\\hline
+\end{tabular}\vspace{4mm}
+هیچ پیکربندی تا هفت زوج به \en{99\%} نرسید. داده‌ی حاضر حداقل تعداد لازم برای \en{99\%} را تعیین نمی‌کند.\end{column}
+\end{columns}\src{گزارش پروژه، جدول ۴.۶ و شکل ۴.۸}\end{frame}
+
+\begin{frame}{Attention بازگشت عامل‌ها را بهتر از Deep Sets توضیح داد}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.56\textwidth}\centering\includegraphics[width=.95\linewidth]{../report/figures/ch4_critic_bakeoff.pdf}\end{column}
+\begin{column}{.39\textwidth}\renewcommand{\arraystretch}{1.35}\small\begin{tabular}{|c|c|c|c|}\hline
+\textbf{سر}&\en{Deep Sets}&\en{Attention}&\textbf{تغییر}\\\hline
+تیم&\en{0.0694}&\en{0.1101}&\en{+0.0406}\\\hline
+\en{VBS}&\en{0.1498}&\en{0.2933}&\en{+0.1434}\\\hline
+\en{FBS}&\en{0.1004}&\en{0.2570}&\en{+0.1565}\\\hline
+\end{tabular}\vspace{4mm}
+معیار، واریانس تبیین‌شده روی داده‌ی کنارگذاشته‌شده است. برتری Attention نسبی است و مقادیر مطلق هنوز جای بهبود دارند.\end{column}
+\end{columns}\src{گزارش پروژه، بخش ۴.۸ و جدول ۴.۷}\end{frame}
+
+\begin{frame}{تصمیم ده عامل روی CPU در چند میلی‌ثانیه انجام شد}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.66\textwidth}\centering\includegraphics[width=.96\linewidth,height=.63\textheight,keepaspectratio]{../report/figures/pygame.png}\end{column}
+\begin{column}{.29\textwidth}\stat{5.196\ ms}{میانگین زمان تصمیم}\stat{8.371\ ms}{صدک \en{95}}این اندازه‌گیری شامل انتخاب کنش، پیش‌نمایش میزبان و تصمیم FBS است؛ رسم و محاسبه‌ی پوشش در آن نیست.\end{column}
+\end{columns}\src{گزارش پروژه، جدول ۴.۸}\end{frame}
+
+\section{نتیجه}
+\begin{frame}{نتیجه در دامنه‌ی مدل هندسی معتبر است}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}\textbf{آنچه داده‌ها پشتیبانی می‌کنند}\begin{itemize}\item سیاست عمومی روی داده‌ی ندیده از مدل ثابت بهتر بود.\item هفت زوج، آستانه‌ی \en{95\%} را در همه‌ی \en{100} سناریو رد کرد.\item Attention در تخمین بازگشت عامل‌ها بهتر بود.\item اجرای تصمیم روی CPU سریع بود.\end{itemize}\end{column}
+\begin{column}{.48\textwidth}\textbf{آنچه هنوز نتیجه‌گیری نمی‌شود}\begin{itemize}\item کیفیت سرویس رادیویی در شبکه‌ی واقعی\item بهینگی سراسری PPO\item حداقل زوج لازم برای \en{99\%}\item اثر انرژی، ارتفاع و تداخل\end{itemize}\end{column}
+\end{columns}\vspace{3mm}گام بعدی: افزودن مدل کانال، تکرار آموزش با seedهای بیشتر و آموزش هشت و نه زوج.\end{frame}
+
+\begin{frame}[plain]\centering\vfill{\LARGE سپاسگزارم}\par\vspace{4mm}{\large پرسش‌ها}\par\vfill\end{frame}
+
+\appendix\section{پشتیبان}
+\begin{frame}{سه‌سر بودن منتقد، سه نوع هدف ارزش دارد}
+\renewcommand{\arraystretch}{1.42}\small\begin{tabular}{|p{.20\textwidth}|p{.31\textwidth}|p{.32\textwidth}|}\hline
+\textbf{خروجی}&\textbf{هدف بازگشت}&\textbf{نقش در آموزش}\\\hline
+$V_{team}(s)$&میانگین پاداش عامل‌ها&یادگیری مؤلفه‌ی مشترک تیمی\\\hline
+$V_{VBS,i}(s)$&بازگشت پاداش خودروی $i$&خط مبنای مزیت و خطای ارزش VBS\\\hline
+$V_{FBS,j}(s)$&بازگشت پاداش پرنده‌ی $j$&خط مبنای مزیت و خطای ارزش FBS\\\hline
+\end{tabular}\vspace{5mm}\[L_{critic}=L_{team}+L_{VBS}+L_{FBS}\]
+هر سه سر، رمزگذار و زمینه‌ی تیمی مشترک دارند. آزمایش حذف «تک‌سر در برابر سه‌سر» هنوز انجام نشده است.\end{frame}
+
+\begin{frame}{افت اعتبارسنجی با واگرایی عددی یکی نیست}
+\renewcommand{\arraystretch}{1.4}\small\begin{tabular}{|p{.30\textwidth}|p{.58\textwidth}|}\hline
+\textbf{نشانه}&\textbf{تفسیر}\\\hline
+افت پوشش پس از بهترین checkpoint&پس‌رفت سیاست یا حساسیت به داده‌های on-policy\\\hline
+افزایش پاداش آموزش همراه با افت اعتبارسنجی&تفاوت داده‌ی آموزش و ارزیابی، یا پاداش ترکیبی\\\hline
+\en{NaN}، انفجار loss یا KL کنترل‌نشده&نشانه‌ی جدی‌تر واگرایی عددی\\\hline
+\end{tabular}\vspace{5mm}checkpoint با پوشش قطعی اعتبارسنجی انتخاب شد تا آخرین وزن‌ها خودکار نتیجه‌ی نهایی تلقی نشوند.\end{frame}
+
+\begin{frame}{ترتیب تصمیم، مرجع FBS را با موقعیت آینده‌ی میزبان یکی می‌کند}
+\centering\begin{tikzpicture}[>=Latex,node distance=11mm,b/.style={draw=UniBlue,rounded corners,fill=UniLight,minimum width=30mm,minimum height=10mm,align=center,font=\small}]
+\node[b](a){کنش VBS};\node[b,right=of a](b){پیش‌نمایش خالص\\مکان آینده‌ی میزبان};\node[b,right=of b](c){مشاهده‌ی افزوده‌ی FBS};\node[b,right=of c](d){کنش FBS};\node[b,below=of $(b)!0.5!(c)$](e){یک انتقال مشترک محیط};\draw[->,thick,UniBlue](a)--(b)--(c)--(d);\draw[->,thick,UniBlue](a)|-(e);\draw[->,thick,UniBlue](d)|-(e);\end{tikzpicture}
+\vspace{7mm}این ترتیب، تغییر زودهنگام حالت محیط را منع می‌کند و FBS را با مرجع مکانی درست تصمیم‌گیر می‌سازد.\end{frame}
+
+\begin{frame}{تنظیمات نهایی آموزش}
+\renewcommand{\arraystretch}{1.32}\small\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}\begin{tabular}{|p{.30\textwidth}|p{.40\textwidth}|}\hline\textbf{پارامتر}&\textbf{مقدار}\\\hline
+کاربران&\en{1000}\\\hline افق اپیزود&\en{100} گام\\\hline اپیزود مجاز&\en{2000}\\\hline اعتبارسنجی&\en{20} seed هر \en{100} اپیزود\\\hline آزمون نهایی&\en{100} seed ندیده\\\hline\end{tabular}\end{column}
+\begin{column}{.48\textwidth}\begin{tabular}{|p{.30\textwidth}|p{.40\textwidth}|}\hline\textbf{پارامتر PPO}&\textbf{مقدار}\\\hline
+نرخ یادگیری&$3\times10^{-4}$\\\hline epoch و batch&\en{4} و \en{64}\\\hline کلیپ&\en{0.20}\\\hline آنتروپی&\en{0.01}\\\hline نُرم گرادیان&\en{0.5}\\\hline\end{tabular}\end{column}\end{columns}\src{گزارش پروژه، جدول‌های ۴.۱ و ۴.۲}\end{frame}
+
+\begin{frame}{محدودیت‌ها، دامنه‌ی نتیجه را مشخص می‌کنند}
+\renewcommand{\arraystretch}{1.4}\small\begin{tabular}{|p{.31\textwidth}|p{.57\textwidth}|}\hline
+\textbf{محدودیت}&\textbf{نتیجه‌ی درست}\\\hline
+مدل پوشش هندسی&درصدها، کیفیت سرویس رادیویی واقعی را تضمین نمی‌کنند.\\\hline
+توپولوژی سه‌شاخه‌ی جاده&نتیجه‌ی تعداد زوج‌ها به همین هندسه وابسته است.\\\hline
+حرکت دوبعدی FBS&ارتفاع، انرژی، باد و زمان پرواز وارد سیاست نشده‌اند.\\\hline
+یک seed آموزشی در بعضی مقیاس‌ها&\en{100} seed آزمون، تنوع کاربران را می‌سنجد؛ نه تمام واریانس بهینه‌سازی را.\\\hline
+\end{tabular}\end{frame}
+\end{document}

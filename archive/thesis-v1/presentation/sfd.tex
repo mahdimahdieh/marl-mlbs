@@ -1,0 +1,450 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% --- تم و تنظیمات بصری بیمر ---
+\usetheme{Berlin}
+\usecolortheme{rose}
+
+% --- اطلاعات ارائه ---
+
+
+% --- سفارشی‌سازی فوتر سه‌بخشی ---
+\setbeamertemplate{footline}{%
+	\leavevmode%
+	\hbox{%
+		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{palette tertiary}%
+			\usebeamerfont{author in head/foot}\insertshortauthor
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{palette secondary}%
+			\usebeamerfont{title in head/foot}\insertshorttitle
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{palette primary}%
+			\usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}%
+			\insertframenumber{} / \inserttotalframenumber\hspace*{2ex}%
+		\end{beamercolorbox}%
+	}%
+	\vskip0pt%
+}
+
+% --- بسته‌های استاندارد لاتک ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+% --- بسته زی‌پرشین (اجباراً آخرین بسته فراخوانی‌شده) ---
+\usepackage{xepersian}
+\settextfont{XB Niloofar}
+\setlatintextfont{Times New Roman}
+% --- اطلاعات صفحه عنوان و سربرگ‌ها ---
+\title[عنوان کوتاه اسلاید]{عنوان کامل پایان‌نامه یا مقاله}
+\author[نام دانشجو]{نام کامل ارائه دهنده}
+\institute[دانشگاه اصهفان]{دانشکده مهندسی کامپیوتر}
+
+\title[مدیریت پوشش مشارکتی VBS/FBS]{مدیریت هوشمند پوشش‌دهی مشارکتی ایستگاه‌های پایه خودرویی و پهپادی با رویکرد یادگیری تقویتی چندعامله}
+\subtitle{ارائه پایان‌نامه کارشناسی ارشد}
+\author[دانشجو]{نام دانشجو}
+\date{شهریور ۱۴۰۵}
+
+\begin{document}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۱: عنوان
+	% -------------------------------------------------------------
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۲: انگیزه و بیان مسئله
+	% -------------------------------------------------------------
+	\section{مقدمه و کلیات}
+	\subsection{بیان مسئله}
+	\begin{frame}{انگیزه و بیان مسئله}
+		\begin{columns}[c]
+			\begin{column}{0.52\textwidth}
+				\begin{itemize}
+					\item رشد تقاضای داده در شبکه‌های نسل پنجم و ششم
+					\item ناکارآمدی ایستگاه‌های ثابت در پوشش رویدادهای پیش‌بینی‌نشده
+					\item انعطاف‌پذیری ایستگاه‌های پایه خودرویی (\lr{VBS}) در معابر
+					\item مکمل‌سازی سلول توسط ایستگاه‌های پرنده تترشده (\lr{FBS})
+					\item ضرورت هماهنگی بلادرنگ جهت بیشینه‌سازی پوشش کاربران
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.44\textwidth}
+				\begin{block}{چالش اصلی مدیریت شبکه}
+					هماهنگی غیرمتمرکز عامل‌های ناهمگن با تحرک فیزیکی متفاوت به منظور پوشش تقاضای پویا بدون اتلاف طیفی.
+				\end{block}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۳: چالش‌های بنیادین محیط
+	% -------------------------------------------------------------
+	\subsection{چالش‌ها}
+	\begin{frame}{چالش‌های بنیادین سیستم}
+		\begin{columns}[c]
+			\begin{column}{0.48\textwidth}
+				\begin{alertblock}{محدودیت‌های فیزیکی و مخابراتی}
+					\begin{itemize}
+						\item ناایستایی کانال به دلیل جابجایی \lr{FBS}
+						\item قید فاصله هندسی پهپاد نسبت به خودرو میزبان
+						\item تداخل امواج ناشی از همپوشانی پرتوها
+					\end{itemize}
+				\end{alertblock}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\begin{alertblock}{چالش‌های یادگیری چندعامله}
+					\begin{itemize}
+						\item نوسان محیط در نگاه هر عامل (\lr{Non-Stationarity})
+						\item تخصیص اعتبار جمعی (\lr{Credit Assignment})
+						\item شکست تقارن عملکرد عامل‌های همسان
+					\end{itemize}
+				\end{alertblock}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۴: فرمولاسیون ریاضی مسئله
+	% -------------------------------------------------------------
+	\section{مدل‌سازی سیستم}
+	\subsection{فرمولاسیون Dec-POMDP}
+	\begin{frame}{فرمولاسیون ریاضی مسئله}
+		مدل‌سازی در قالب فرآیند تصمیم‌گیری مارکوف تا حدی مشاهده‌پذیر توزیع‌شده:
+		\begin{equation}
+			\mathcal{M} = \langle \mathcal{I}, \mathcal{S}, \{\mathcal{A}_i\}, \mathcal{P}, \{\mathcal{R}_i\}, \{\Omega_i\}, \mathcal{O}, \gamma \rangle
+		\end{equation}
+		\begin{itemize}
+			\item مجموعه عامل‌ها: $\mathcal{I} = \mathcal{I}_{\mathrm{vbs}} \cup \mathcal{I}_{\mathrm{fbs}}$ با کنش‌های تفکیک‌شده
+			\item فضای کنش خودروها: $\mathcal{A}_{\mathrm{vbs}} \in \{0, \dots, B \cdot S - 1\}$ معادل انتخاب شاخه و شیار
+			\item فضای کنش پهپادها: $\mathcal{A}_{\mathrm{fbs}} \in \{0, \dots, 16\}$ در دستگاه قطبی نسبت به میزبان
+			\item تابع بهینه‌سازی: بیشینه‌سازی پاداش تنزیل‌شده $\mathbb{E} [\sum_{t=0}^{T} \gamma^t R_t]$
+		\end{itemize}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۵: معماری سامانه و مدل انتشار امواج
+	% -------------------------------------------------------------
+	\subsection{مدل رادیویی}
+	\begin{frame}{معماری سیستم و مدل انتشار}
+		\begin{columns}[c]
+			\begin{column}{0.48\textwidth}
+				\begin{itemize}
+					\item محاسبه پوشش با رابطه اجتماع مجموعه‌ها (\lr{Set-Union}):
+					\begin{equation}
+						C_{\mathrm{true}} = \frac{|\bigcup_{i \in \mathcal{I}} \mathcal{U}_i|}{M}
+					\end{equation}
+					\item ماتریس بولی پوشش شبکه: $\mathbf{M}_{\mathrm{cov}} \in \{0, 1\}^{N \times M}$
+					\item شعاع تحت پوشش VBS برابر با $12$ متر
+					\item شعاع پوشش موثر FBS برابر با $25$ متر
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\begin{block}{رویکرد هدف‌محور (\lr{POI})}
+					پوشش مستقیماً روی نقاط تمرکز کاربران ارزیابی می‌شود تا از اتلاف انرژی پروازی پهپادها در نواحی فاقد تقاضا جلوگیری گردد.
+				\end{block}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۶: ساختار گراف و محیط سناریو
+	% -------------------------------------------------------------
+	\subsection{توپولوژی معابر}
+	\begin{frame}{ساختار گراف و محیط سناریو}
+		\begin{columns}[c]
+			\begin{column}{0.48\textwidth}
+				\begin{itemize}
+					\item ساختار معابر برگرفته از فایل \lr{graph\_map.json}
+					\item اتصال شاخه‌ها در تقاطع مرکزی (گره شماره ۰)
+					\item حرکت خودروها محدود به امتداد یال‌های مجاز گراف
+					\item آزادی حرکت دوبعدی پهپاد در شعاع تتر $30$ متر
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\centering
+				\begin{tikzpicture}[scale=0.045]
+					% گره‌ها بر اساس فایل test_networkx_engine
+					\node[circle, draw, fill=red!70, inner sep=2pt] (N0) at (50,50) {\tiny 0};
+					\node[circle, draw, fill=blue!50, inner sep=2pt] (N1) at (50,10) {\tiny 1};
+					\node[circle, draw, fill=blue!50, inner sep=2pt] (N2) at (20,80) {\tiny 2};
+					\node[circle, draw, fill=blue!50, inner sep=2pt] (N3) at (80,80) {\tiny 3};
+					% یال‌ها
+					\draw[thick, black!70] (N0) -- (N1) node[midway, right] {\tiny شاخه ۱};
+					\draw[thick, black!70] (N0) -- (N2) node[midway, left] {\tiny شاخه ۲};
+					\draw[thick, black!70] (N0) -- (N3) node[midway, right] {\tiny شاخه ۳};
+					% نشانگر محدوده
+					\draw[dashed, gray] (0,0) rectangle (100,100);
+				\end{tikzpicture}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۷: الگوریتم یادگیری پیشنهادی
+	% -------------------------------------------------------------
+	\section{روش‌شناسی پیشنهادی}
+	\subsection{چارچوب یادگیری}
+	\begin{frame}{چارچوب یادگیری چندعامله پیشنهادی}
+		\begin{itemize}
+			\item مبتنی بر الگوی آموزش متمرکز و اجرای توزیع‌شده (\lr{CTDE})
+			\item استفاده از الگوریتم \lr{Heterogeneous PPO} با گرادیان سیاستی مقید
+			\item توابع بهینه‌سازی سیاست بازیگر با فاکتور برش (\lr{Clipping}):
+		\end{itemize}
+		\begin{equation}
+			L^{\mathrm{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\left(r_t(\theta)\hat{A}_t, \, \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_t\right) \right]
+		\end{equation}
+		\begin{itemize}
+			\item تخمین مزیت پایدار از طریق \lr{Generalized Advantage Estimation (GAE)}
+			\item حذف انحراف پاداش‌های فشرده از طریق مقیاس‌گذار ایستا (\lr{StationaryScaler})
+		\end{itemize}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۸: ساختار شبکه بازیگر و منتقد
+	% -------------------------------------------------------------
+	\subsection{معماری شبکه عصبی}
+	\begin{frame}{ساختار شبکه بازیگر و منتقد سه‌سر}
+		\begin{columns}[c]
+			\begin{column}{0.48\textwidth}
+				\begin{block}{منتقد مرکزی سه‌سر (\lr{Critic})}
+					\begin{itemize}
+						\item سر ارزش تیمی: $V_{\mathrm{team}}(s)$
+						\item سر ارزش اختصاصی خودرو: $V_{\mathrm{vbs}}(s, i)$
+						\item سر ارزش اختصاصی پهپاد: $V_{\mathrm{fbs}}(s, j)$
+						\item جلوگیری از تداخل گرادیان اهداف متضاد
+					\end{itemize}
+				\end{block}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\begin{block}{شبکه بازیگر نامتمرکز (\lr{Actor})}
+					\begin{itemize}
+						\item تصمیم‌گیری بلادرنگ بر مبنای مشاهده محلی
+						\item عدم نیاز به تبادل داده با سایر خودروها
+						\item تعبیه مکانیزم ماسک‌گذاری کنش نامعتبر
+						\item بهره‌گیری از معماری توجه‌محور (\lr{Attention})
+					\end{itemize}
+				\end{block}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۹: هماهنگی عامل‌ها و شکست تقارن
+	% -------------------------------------------------------------
+	\subsection{شکست تقارن}
+	\begin{frame}{هماهنگی عامل‌ها و شکست تقارن}
+		\begin{columns}[c]
+			\begin{column}{0.50\textwidth}
+				\begin{itemize}
+					\item بردار مشاهدات جهتی ۸ بخشی (\lr{Sector Bins})
+					\item جلوگیری از صفر شدن سیگنال در تقارن‌های محلی
+					\item پیش‌نمایش ترتیبی موقعیت میزبان (\lr{Causal Preview}):
+					\begin{equation}
+						(x, y)_{\mathrm{host}}^{t+1} \xrightarrow{\text{مشاهده}} \pi_{\mathrm{fbs}}(a_t \mid o_t, x_{\mathrm{host}}^{t+1})
+					\end{equation}
+					\item درج شاخص یکتای عامل (\lr{Agent ID One-Hot})
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.46\textwidth}
+				\begin{alertblock}{مزیت پیش‌نمایش علّی}
+					از تاخیر زمانی تصمیم‌گیری پهپاد نسبت به حرکت خودرو جلوگیری کرده و خطای دنبال‌کردن تتر را به صفر می‌رساند.
+				\end{alertblock}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۱۰: تنظیمات آزمایش و فرامشخصه‌ها
+	% -------------------------------------------------------------
+	\section{نتایج تجربی}
+	\subsection{پارامترهای شبیه‌سازی}
+	\begin{frame}{تنظیمات شبیه‌سازی و هایپرپارامترها}
+		\centering
+		\footnotesize
+		\begin{tabular}{llr}
+			\toprule
+			\textbf{مولفه} & \textbf{پارامتر الگوریتم} & \textbf{مقدار عددی} \\
+			\midrule
+			محیط شبیه‌سازی & تعداد کل کاربران فعال ($M$) & $1000$ \\
+			& سقف گام‌های زمانی هر اپیزود (\lr{Max Cycles}) & $100$ \\
+			& وزن جریمه تداخل و همپوشانی & $0.20$ \\
+			\midrule
+			بهینه‌ساز PPO & نرخ یادگیری پایه (\lr{Learning Rate}) & $3 \times 10^{-4}$ \\
+			& ضریب برش مزیت (\lr{Clip Coef}) & $0.2$ \\
+			& ضریب آنتروپی (\lr{Entropy Coef}) & $0.01$ \\
+			& اندازه دسته آموزشی (\lr{Batch Size}) & $64$ \\
+			& فاکتور تنزیل (\lr{Discount Factor $\gamma$}) & $0.99$ \\
+			\bottomrule
+		\end{tabular}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۱۱: تحلیل روند پاداش و همگرایی
+	% -------------------------------------------------------------
+	\subsection{تحلیل همگرایی}
+	\begin{frame}{تحلیل روند یادگیری و پایداری همگرایی}
+		\begin{columns}[c]
+			\begin{column}{0.50\textwidth}
+				\begin{itemize}
+					\item گذار روان از فاز اکتشاف به فاز بهره‌برداری
+					\item کنترل انحراف سیاست توسط \lr{Target KL Divergence}
+					\item ثبات شیب یادگیری به علت نرمال‌سازی ایستا
+					\item پایداری منتقد در حضور نوسانات توزیع مکانی کاربران
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.46\textwidth}
+				\begin{block}{توجیه نوسانات گذرا}
+					افت‌های موضعی در طول آموزش، ناشی از اکتشاف شاخه‌های جدید گراف بوده و نشان‌دهنده گریز از بیشینه‌های محلی است.
+				\end{block}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۱۲: کارایی پوشش نقاط هدف
+	% -------------------------------------------------------------
+	\subsection{ارزیابی مقیاس‌پذیری}
+	\begin{frame}{ارزیابی کارایی مقیاس‌پذیری پوشش}
+		\centering
+		\small
+		\begin{tabular}{cccc}
+			\toprule
+			\textbf{تعداد جفت VBS/FBS} & \textbf{تعداد کل عامل‌ها} & \textbf{میانگین پوشش ($\%$)} & \textbf{انحراف معیار ($\%$)} \\
+			\midrule
+			۲ & ۴ & ۴۴.۷۷ & ۱.۵۳ \\
+			۳ & ۶ & ۶۷.۲۵ & ۱.۳۵ \\
+			۴ & ۸ & ۷۶.۵۲ & ۱.۲۹ \\
+			۵ & ۱۰ & ۸۹.۰۳ & ۱.۰۱ \\
+			۶ & ۱۲ & ۹۲.۷۰ & ۳.۴۴ \\
+			\textbf{۷} & \textbf{۱۴} & \textbf{۹۷.۶۶} & \textbf{۰.۴۶} \\
+			\bottomrule
+		\end{tabular}
+		\begin{itemize}
+			\item ارزیابی قطعی روی ۱۰۰ توزیع ندیده و تصادفی کاربری
+			\item دستیابی به پوشش کامل در آرایش ۷ جفت عاملی با خطای بسیار اندک
+		\end{itemize}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۱۳: تعمیم‌پذیری در برابر بیش‌برازش
+	% -------------------------------------------------------------
+	\subsection{تحلیل تعمیم‌پذیری}
+	\begin{frame}{ارزیابی تعمیم‌پذیری در برابر بیش‌برازش}
+		\begin{columns}[c]
+			\begin{column}{0.48\textwidth}
+				\begin{block}{مدل آموزش‌دیده رویداد ثابت (\lr{Overfit})}
+					\begin{itemize}
+						\item پوشش روی بذر آموزش: $89.40\%$
+						\item پوشش روی ۱۰۰ بذر نادیده: $87.28\%$
+						\item افت محسوس به دلیل وابستگی به مکان کاربران
+					\end{itemize}
+				\end{block}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\begin{block}{سیاست تعمیم‌یافته پیشنهادی}
+					\begin{itemize}
+						\item پایداری عملکرد در تمام بذرهای نامشاهده
+						\item اتکای سیاست به توزیع تراکم محلی به جای مختصات مطلق
+						\item انعطاف‌پذیری در مواجهه با تقاضای تصادفی
+					\end{itemize}
+				\end{block}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۱۴: مقایسه با روش‌های پایه
+	% -------------------------------------------------------------
+	\subsection{مقایسه با خطوط پایه}
+	\begin{frame}{مقایسه کمی با روش‌های پایه}
+		\centering
+		\small
+		\begin{tabular}{lcccc}
+			\toprule
+			\textbf{روش ارزیابی‌شده} & \textbf{میانگین پوشش} & \textbf{تداخل همپوشانی} & \textbf{هزینه ارتباطی} \\
+			\midrule
+			استقرار تصادفی (\lr{Random}) & ۳۵.۲۰ $\%$ & بالا & صفر \\
+			روش حریصانه موضعی (\lr{Greedy}) & ۷۱.۱۰ $\%$ & متوسط & کم \\
+			منتقد تک‌سر مرسوم (\lr{Single Critic}) & ۸۱.۴۰ $\%$ & نسبتاً بالا & بالا \\
+			\textbf{معماری پیشنهادی (\lr{Proposed})} & \textbf{۹۷.۶۶ $\%$} & \textbf{حداقل} & \textbf{نامتمرکز} \\
+			\bottomrule
+		\end{tabular}
+		\begin{itemize}
+			\item بهبود قابل توجه پوشش به دلیل تفکیک اهداف در منتقد سه‌سر
+			\item کاهش همپوشانی مخرب از طریق سرفصل جریمه اختصاصی
+		\end{itemize}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۱۵: تحلیل چالش‌های پیاده‌سازی
+	% -------------------------------------------------------------
+	\section{تحلیل و نتیجه‌گیری}
+	\subsection{چالش‌های پیاده‌سازی}
+	\begin{frame}{تحلیل چالش‌های پیاده‌سازی و راه‌حل‌ها}
+		\begin{columns}[c]
+			\begin{column}{0.50\textwidth}
+				\begin{alertblock}{گلوگاه‌های فنی پروژه}
+					\begin{itemize}
+						\item تله نوسان ۲ حالته کنش‌های نسبی خودروها
+						\item خنثی‌شدن سیگنال جهت‌یابی در مراکز تجمعی
+						\item اثر تضعیف ارزش پوشش توسط \lr{RunningNorm}
+					\end{itemize}
+				\end{alertblock}
+			\end{column}
+			\begin{column}{0.46\textwidth}
+				\begin{exampleblock}{راهکارهای اثبات‌شده}
+					\begin{itemize}
+						\item بازنویسی فضای کنش به انتخاب مطلق شاخه
+						\item بخش‌بندی هیستوگرامی زاویه‌ای کاربران
+						\item پیاده‌سازی مقیاس‌گذار خطی ایستا
+					\end{itemize}
+				\end{exampleblock}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۱۶: جمع‌بندی و دستاوردها
+	% -------------------------------------------------------------
+	\subsection{جمع‌بندی}
+	\begin{frame}{جمع‌بندی و دستاوردهای کلیدی}
+		\begin{itemize}
+			\item طراحی چارچوب نامتمرکز مدیریت ایستگاه‌های هیبریدی \lr{VBS/FBS}
+			\item توسعه منتقد سه‌سر توپولوژی‌محور جهت حذف تداخل گرادیان‌ها
+			\item اثبات مقیاس‌پذیری الگوریتم از ۴ تا ۱۴ عامل با نرخ پوشش نهایی $97.66\%$
+			\item انتشار توزیع‌شده بدون نیاز به تبادل پیام‌های هماهنگی سنگین در لایه پرواز
+			\item انطباق دقیق شبیه‌سازی با چارچوب‌های استاندارد \lr{PettingZoo} و \lr{PyWiSim}
+		\end{itemize}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۱۷: پیشنهادات آتی
+	% -------------------------------------------------------------
+	\subsection{کارهای آتی}
+	\begin{frame}{پیشنهادات و مسیرهای پژوهشی آتی}
+		\begin{itemize}
+			\item لحاظ‌نمودن مدل مصرف انرژی غیرخطی باتری پهپاد حین مانورهای شتاب‌دار
+			\item گسترش گراف به شبکه‌های معابر شهری واقعی برگرفته از نقشه‌های \lr{OpenStreetMap}
+			\item بررسی اثر مسدودشدگی موانع مرتفع شهری (\lr{Urban Blockage}) بر کانال \lr{A2G}
+			\item ترکیب روش با الگوریتم‌های بهینه‌سازی توان فرکانسی در لایه فیزیکی
+		\end{itemize}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% اسلاید ۱۸: پرسش و پاسخ
+	% -------------------------------------------------------------
+	\section{پایان}
+	\begin{frame}{پرسش و پاسخ}
+		\centering
+		\Large
+		با سپاس از توجه و شکیبایی هیئت محترم داوران\\[1.5cm]
+		\normalsize
+		\textbf{جلسه پرسش و پاسخ}\\[0.5cm]
+		\small
+		آدرس پست الکترونیکی دانشجو: \lr{student@university.ac.ir}
+	\end{frame}
+	
+\end{document}

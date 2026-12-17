@@ -1,0 +1,1 @@
+python run_experiment.py --test --train --timesteps 1000 --test_episodes 5

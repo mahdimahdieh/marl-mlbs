@@ -1,0 +1,612 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% ارائه پروژه کارشناسی | کامپایل با XeLaTeX
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xepersian}
+\settextfont[Scale=1.02]{Yas}
+\setlatintextfont{Times New Roman}
+\setdigitfont{Yas}
+\graphicspath{{../report/figures/}{../report/assets/}}
+
+\usetheme{Berlin}
+\usecolortheme{rose}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\definecolor{Navy}{HTML}{15324A}
+\definecolor{Teal}{HTML}{0E7C7B}
+\definecolor{Gold}{HTML}{D8A13B}
+\definecolor{Ink}{HTML}{24333E}
+\definecolor{Mist}{HTML}{EEF3F5}
+\definecolor{SoftTeal}{HTML}{E8F5F4}
+\definecolor{SoftGold}{HTML}{FFF6E5}
+\definecolor{Muted}{HTML}{60717E}
+
+\setbeamercolor{itemize item}{fg=Teal}
+\setbeamercolor{itemize subitem}{fg=Gold}
+\setbeamercolor{block title}{fg=white,bg=Navy}
+\setbeamercolor{block body}{fg=Ink,bg=Mist}
+\setbeamerfont{footline}{size=\scriptsize}
+
+\setbeamertemplate{itemize item}{\raise0.15ex\hbox{\scriptsize$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\raise0.15ex\hbox{\tiny$\blacksquare$}}
+\setlength{\leftmargini}{1.25em}
+\setlength{\leftmarginii}{1.10em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+
+% متن‌های لاتین/انگلیسی همیشه با \en چپ‌چین درج می‌شوند تا در سند راست‌چین جابه‌جا نمایش داده نشوند
+\newcommand{\en}[1]{\lr{#1}}
+\newcommand{\accentbox}[1]{\begin{beamercolorbox}[sep=.65em,rounded=true]{block body}#1\end{beamercolorbox}}
+\newcommand{\key}[1]{\textcolor{Teal}{\textbf{#1}}}
+\newcommand{\muted}[1]{\textcolor{Muted}{#1}}
+\newcommand{\sourcefoot}[1]{\vfill{\tiny\color{Muted}منبع: #1}}
+
+% اطلاعات رسمی مطابق گزارش
+\title[جایابی ایستگاه‌های پایه‌ی چندسطحی]{شبیه‌سازی و بهینه‌سازی جایابی ایستگاه‌های پایه‌ی چندسطحی با یادگیری تقویتی}
+\subtitle{پروژه کارشناسی رشته مهندسی کامپیوتر}
+\author[پروژه کارشناسی]{دانشجو: مهدی مهدیه نجف‌آبادی \qquad استاد راهنما: دکتر حسین کارشناس}
+\institute{دانشگاه اصفهان \enspace | \enspace دانشکده مهندسی کامپیوتر \enspace | \enspace گروه مهندسی هوش مصنوعی}
+\date{سال تحصیلی ۱۴۰۴--۱۴۰۵}
+
+\begin{document}
+	
+	\begin{frame}[plain]
+		\begin{center}
+			\includegraphics[scale=0.12]{uni_logo.pdf}\\[0.07cm]
+			{\small دانشگاه اصفهان}\par
+			{\small دانشکده مهندسی کامپیوتر}\par
+			{\small گروه مهندسی هوش مصنوعی}\par
+			\vspace{0.6cm}
+			{\small\color{Muted}پروژه کارشناسی}\par
+			\vspace{0.15cm}
+			{\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}\par
+			\vspace{0.6cm}
+			{\small استاد راهنما: دکتر حسین کارشناس}\par
+			\vspace{0.1cm}
+			{\small دانشجو: مهدی مهدیه نجف‌آبادی}\par
+			\vspace{0.3cm}
+			{\small\insertdate}
+		\end{center}
+	\end{frame}
+	
+	% ================= بیان مسئله =================
+	\section{بیان مسئله}
+	
+	\begin{frame}{بیان مسئله}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.54\textwidth}
+				\begin{itemize}
+					\item زیرساخت ثابت شبکه در برابر تقاضای ناگهانی و متغیر ناتوان است
+					\item بحران‌ها، تجمعات پرتراکم و مناطق دورافتاده نیازمند راه‌حل سریع‌اند
+					\item ایستگاه‌های پایه‌ی متحرک، پوشش موقت و سریع فراهم می‌کنند
+					\item هدف: پوشش یکتای بیشتر با کمترین تعداد ایستگاه
+					\item چالش اصلی: هماهنگی هم‌زمان جایابی خودرو و پرنده
+				\end{itemize}
+				\vspace{0.35cm}
+				\accentbox{\textbf{هدف کلان:} یادگیری جایابی هماهنگ ایستگاه‌های خودرویی و پرنده}
+			\end{column}
+			\begin{column}{0.42\textwidth}\centering
+				\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{VBS.jpg}
+				\par\vspace{0.1cm}{\tiny\color{Muted}نمونه‌ی واقعی ایستگاه پایه‌ی خودرویی}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{ایستگاه‌های پایه‌ی چندسطحی}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.58\textwidth}
+				\begin{tabular}{>{\bfseries}p{.24\linewidth}p{.66\linewidth}}
+					\toprule
+					\en{BTS} & ایستگاه ثابت؛ ظرفیت پایدار اما مکان غیرقابل تغییر \\
+					\en{VBS} & ایستگاه خودرویی؛ حرکت روی جاده، قابل حمل \\
+					\en{FBS} & ایستگاه پرنده؛ پوشش هوایی وسیع‌تر \\
+					\bottomrule
+				\end{tabular}
+				\vspace{0.5cm}
+				\begin{itemize}
+					\item هر ایستگاه پرنده به یک ایستگاه خودرویی مهار (وابسته) است
+					\item جابه‌جایی خودرو، موقعیت پرنده‌ی متصل به آن را نیز تغییر می‌دهد
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.36\textwidth}\centering
+				\includegraphics[height=.64\textheight]{FBS.png}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{پوشش شبکه و پوشش یکتا}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.48\textwidth}
+				\key{شرط پوشش یک کاربر}
+				\begin{itemize}
+					\item کاربر در شعاع سرویس‌دهی ایستگاه قرار داشته باشد
+				\end{itemize}
+				\vspace{0.35cm}
+				\key{پوشش یکتای تیم}
+				\begin{itemize}
+					\item نسبت کاربرانی که دست‌کم یک ایستگاه آن‌ها را پوشش می‌دهد
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.47\textwidth}
+				\begin{itemize}
+					\item هر کاربر فقط یک‌بار شمرده می‌شود
+					\item هم‌پوشانی زیاد میان ایستگاه‌ها هزینه دارد و پوشش را افزایش نمی‌دهد
+					\item مدل ساده و سبکی از لایه‌ی جایابی است
+				\end{itemize}
+				\vspace{0.3cm}
+				\accentbox{\small پوشش هندسی؛ بدون ادعای شبیه‌سازی کامل کانال رادیویی}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% ================= یادگیری تقویتی =================
+	\section{یادگیری تقویتی}
+	
+	\begin{frame}{یادگیری تقویتی چیست؟}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.43\textwidth}\centering
+				\begin{tikzpicture}[node distance=10mm,>=Latex,
+					box/.style={draw=Navy,rounded corners=3pt,minimum width=2.8cm,minimum height=.9cm,align=center,fill=white},
+					arr/.style={->,thick,Teal}]
+					\node[box] (agent) {عامل};
+					\node[box,below=18mm of agent] (env) {محیط};
+					\draw[arr,bend left=22] (agent.east) to node[right,align=center]{\scriptsize کنش} (env.east);
+					\draw[arr,bend left=22] (env.west) to node[left,align=center]{\scriptsize پاداش و\\وضعیت جدید} (agent.west);
+				\end{tikzpicture}
+			\end{column}
+			\begin{column}{0.52\textwidth}
+				\begin{itemize}
+					\item یادگیری از تعامل مستقیم با محیط
+					\item نبود پاسخ صحیح از پیش تعیین‌شده
+					\item بازخورد عددی (پاداش) به جای برچسب آموزشی
+					\item توجه به هدف بلندمدت، نه فقط سود لحظه‌ای
+				\end{itemize}
+				\vspace{0.2cm}
+				\accentbox{\centering یافتن رفتاری که در طول زمان بیشترین پاداش را کسب کند}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{عناصر اصلی یادگیری تقویتی}
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.48\textwidth}
+				\begin{itemize}
+					\item \key{عامل}؛ تصمیم‌گیرنده
+					\item \key{محیط}؛ قواعد و پیامد کنش‌ها
+					\item \key{حالت}؛ وضعیت کامل سامانه
+					\item \key{مشاهده}؛ اطلاعاتی که عامل واقعاً می‌بیند
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\begin{itemize}
+					\item \key{کنش}؛ گزینه‌ای که عامل انتخاب می‌کند
+					\item \key{پاداش}؛ بازخورد فوری از یک تصمیم
+					\item \key{سیاست}؛ قاعده‌ی انتخاب کنش
+					\item \key{تابع ارزش}؛ برآورد سود بلندمدت یک وضعیت
+				\end{itemize}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{حالت و مشاهده}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.46\textwidth}
+				\begin{block}{حالت}
+					\begin{itemize}
+						\item موقعیت همه‌ی عامل‌ها
+						\item توزیع کاربران
+						\item وضعیت کامل پوشش شبکه
+					\end{itemize}
+				\end{block}
+			\end{column}
+			\begin{column}{0.46\textwidth}
+				\begin{block}{مشاهده}
+					\begin{itemize}
+						\item ویژگی‌های محلیِ در دسترس هر عامل
+						\item ورودی واقعی سیاست هنگام اجرا
+						\item بخشی کوچک از حالت کامل
+					\end{itemize}
+				\end{block}
+			\end{column}
+		\end{columns}
+		\vspace{0.35cm}
+		\accentbox{\centering هر عامل فقط بخشی از محیط را می‌بیند، نه تصویر کامل آن}
+	\end{frame}
+	
+	\begin{frame}{بازگشت و تابع ارزش}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.48\textwidth}
+				\begin{itemize}
+					\item \key{بازگشت}: مجموع پاداش‌های آینده از یک لحظه به بعد
+					\item \key{تابع ارزش}: برآورد میانگین بازگشت مورد انتظار یک وضعیت
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.46\textwidth}
+				\begin{itemize}
+					\item توجه بیشتر به آینده در برابر توجه بیشتر به پاداش نزدیک، با یک ضریب تنظیم می‌شود
+					\item \key{مزیت}: تفاوت میان نتیجه‌ی واقعی و انتظار از پیش
+				\end{itemize}
+			\end{column}
+		\end{columns}
+		\vspace{0.3cm}
+		\accentbox{\centering تابع ارزش، خط پایه‌ای برای سنجش «خوب یا بد بودن» یک تصمیم فراهم می‌کند}
+	\end{frame}
+	
+	\begin{frame}{اکتشاف و بهره‌برداری}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.46\textwidth}
+				\begin{block}{اکتشاف}
+					\begin{itemize}
+						\item آزمودن کنش‌های کمتر شناخته‌شده
+						\item گریز از یک راه‌حل محلی ضعیف
+					\end{itemize}
+				\end{block}
+			\end{column}
+			\begin{column}{0.46\textwidth}
+				\begin{block}{بهره‌برداری}
+					\begin{itemize}
+						\item استفاده از تجربه‌ی فعلی
+						\item تثبیت سیاستی که خوب عمل کرده
+					\end{itemize}
+				\end{block}
+			\end{column}
+		\end{columns}
+		\vspace{0.38cm}
+		\centering در الگوریتم \en{PPO} این توازن با سیاست احتمالاتی کنترل می‌شود
+	\end{frame}
+	
+	% ================= یادگیری چندعامله =================
+	\section{یادگیری چندعامله}
+	
+	\begin{frame}{یادگیری تقویتی چندعامله}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.50\textwidth}
+				\begin{itemize}
+					\item چند عامل، یک محیط مشترک
+					\item تصمیم هر عامل بر نتیجه‌ی بقیه اثر می‌گذارد
+					\item رابطه‌ی عامل‌ها می‌تواند همکاری، رقابت یا ترکیبی از هر دو باشد
+					\item در این پروژه، همه‌ی عامل‌ها یک هدف مشترک دارند
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.44\textwidth}
+				\centering\textbf{هدف مشترک این پروژه}\\[0.3cm]
+				بیشینه‌سازی پوشش یکتای شبکه با همکاری عامل‌های خودرویی و پرنده
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{چالش‌های استاندارد یادگیری چندعامله}
+		\small
+		\begin{tabular}{>{\bfseries\color{Teal}}p{.23\textwidth}p{.65\textwidth}}
+			\toprule
+			ناایستایی & سیاست سایر عامل‌ها هم‌زمان در حال تغییر است \\
+			مشاهده‌ی جزئی & هیچ عاملی تصویر کاملی از محیط ندارد \\
+			اعتباردهی & سهم هر عامل در نتیجه‌ی تیمی نامشخص است \\
+			ناهمگنی & تفاوت نقش، مشاهده و گزینه‌های تصمیم عامل‌ها \\
+			مقیاس‌پذیری & پیچیدگی مسئله با افزایش عامل‌ها زیاد می‌شود \\
+			\bottomrule
+		\end{tabular}
+		\vspace{0.35cm}
+		\accentbox{\centering در این پروژه: عامل‌های ناهمگن خودرویی و پرنده با پاداش مبتنی بر همکاری}
+	\end{frame}
+	
+	\begin{frame}{ناایستایی محیط}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.46\textwidth}\centering
+				\begin{tikzpicture}[>=Latex,node distance=8mm,
+					agent/.style={draw=Teal,fill=SoftTeal,rounded corners,minimum width=1.7cm,minimum height=.75cm,align=center},
+					arr/.style={<->,thick,Muted}]
+					\node[agent] (a1) {عامل ۱};
+					\node[agent,right=16mm of a1] (a2) {عامل ۲};
+					\node[agent,below=13mm of $(a1)!0.5!(a2)$] (a3) {عامل ۳};
+					\draw[arr] (a1)--(a2); \draw[arr] (a1)--(a3); \draw[arr] (a2)--(a3);
+				\end{tikzpicture}
+			\end{column}
+			\begin{column}{0.49\textwidth}
+				\begin{itemize}
+					\item تغییر سیاست هم‌تیمی‌ها، شرایط را از دید هر عامل عوض می‌کند
+					\item تجربه‌های قدیمی سریع‌تر اعتبار خود را از دست می‌دهند
+					\item آموزش با نوسان و واریانس بیشتری همراه می‌شود
+				\end{itemize}
+				\vspace{0.3cm}
+				\accentbox{\small پاسخ رایج: آموزش متمرکز با اطلاعات کامل، اجرای غیرمتمرکز و محلی}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{اعتباردهی و همکاری}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.50\textwidth}
+				\key{پاداش کاملاً تیمی}
+				\begin{itemize}
+					\item هم‌سو با هدف کلی شبکه
+					\item خطر «سواری رایگان»: عامل تنبل هم پاداش می‌گیرد
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.44\textwidth}
+				\key{پاداش کاملاً فردی}
+				\begin{itemize}
+					\item بازخورد دقیق‌تر برای هر عامل
+					\item خطر تضعیف انگیزه‌ی همکاری
+				\end{itemize}
+			\end{column}
+		\end{columns}
+		\vspace{0.4cm}
+		\accentbox{\centering راهکار این پروژه: ترکیب سهم واقعی هر عامل با نتیجه‌ی کلی تیم}
+	\end{frame}
+	
+	\begin{frame}{آموزش متمرکز و اجرای غیرمتمرکز}
+		\centering
+		\begin{tikzpicture}[>=Latex,node distance=9mm,
+			box/.style={draw=Navy,rounded corners=3pt,minimum height=.9cm,align=center,fill=white},
+			arr/.style={->,thick,Teal}]
+			\node[box,minimum width=3.4cm] (state) {اطلاعات کامل\\همه‌ی عامل‌ها};
+			\node[box,minimum width=3.0cm,right=15mm of state,fill=SoftGold] (critic) {منتقد مرکزی\\فقط در آموزش};
+			\draw[arr] (state)--(critic);
+			\node[box,minimum width=2.5cm,below=16mm of state] (obs1) {مشاهده‌ی محلی ۱};
+			\node[box,minimum width=2.5cm,right=9mm of obs1] (obs2) {مشاهده‌ی محلی ۲};
+			\node[box,minimum width=2.5cm,right=9mm of obs2] (obsn) {مشاهده‌ی محلی $n$};
+			\node[box,minimum width=2.5cm,below=8mm of obs1,fill=SoftTeal] (act1) {بازیگر ۱};
+			\node[box,minimum width=2.5cm,below=8mm of obs2,fill=SoftTeal] (act2) {بازیگر ۲};
+			\node[box,minimum width=2.5cm,below=8mm of obsn,fill=SoftTeal] (actn) {بازیگر $n$};
+			\draw[arr] (obs1)--(act1); \draw[arr] (obs2)--(act2); \draw[arr] (obsn)--(actn);
+		\end{tikzpicture}
+		\vspace{0.35cm}
+		\accentbox{\centering \en{CTDE}: اطلاعات سراسری فقط در آموزش؛ در اجرا هر عامل مستقل و محلی تصمیم می‌گیرد}
+	\end{frame}
+	
+	\begin{frame}{بازیگر، منتقد و الگوریتم \en{PPO}}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.48\textwidth}
+				\begin{itemize}
+					\item \key{بازیگر}: شبکه‌ای که کنش را از روی مشاهده انتخاب می‌کند
+					\item \key{منتقد}: شبکه‌ای که ارزش وضعیت را برآورد می‌کند
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\begin{itemize}
+					\item \en{PPO} تغییرات سیاست را در هر به‌روزرسانی محدود می‌کند
+					\item هدف: پایداری بیشتر آموزش و جلوگیری از فروپاشی سیاست
+				\end{itemize}
+			\end{column}
+		\end{columns}
+		\vspace{0.35cm}
+		\accentbox{\centering انتخاب این پروژه: بازیگر ناهمگن برای هر نوع عامل و یک منتقد مرکزی مشترک}
+	\end{frame}
+	
+	% ================= نگاشت به پروژه =================
+	\section{نگاشت به پروژه}
+	
+	\begin{frame}{نگاشت عناصر یادگیری تقویتی به پروژه}
+		\small
+		\begin{tabular}{>{\bfseries\color{Teal}}p{.18\textwidth}p{.69\textwidth}}
+			\toprule
+			عامل & هر ایستگاه خودرویی یا پرنده \\
+			محیط & نقشه، گراف جاده، کاربران و قواعد پوشش \\
+			حالت & موقعیت همه‌ی عامل‌ها و وضعیت کامل پوشش \\
+			مشاهده & ویژگی‌های محلی همان عامل \\
+			کنش & انتخاب یک موقعیت مجاز برای استقرار \\
+			پاداش & پوشش تیمی، سهم واقعی عامل و جریمه‌ی هم‌پوشانی \\
+			\bottomrule
+		\end{tabular}
+	\end{frame}
+	
+	\begin{frame}{محیط و فضای تصمیم}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.48\textwidth}
+				\begin{block}{کنش ایستگاه خودرویی}
+					\begin{itemize}
+						\item انتخاب مستقیم یک مقصد روی گراف جاده
+						\item مقصد مستقل از موقعیت قبلی تعیین می‌شود
+					\end{itemize}
+				\end{block}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\begin{block}{کنش ایستگاه پرنده}
+					\begin{itemize}
+						\item انتخاب از میان ۱۷ موقعیت اطراف خودروی میزبان
+						\item محدود به فاصله‌ی مجاز از خودرو
+					\end{itemize}
+				\end{block}
+			\end{column}
+		\end{columns}
+		\vspace{0.38cm}
+		\accentbox{\centering هر دو عامل مقصد را به‌طور مستقیم و بدون نیاز به کنترل جزئیِ حرکت انتخاب می‌کنند}
+	\end{frame}
+	
+	\begin{frame}{مشاهده و پاداش هر عامل}
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.47\textwidth}
+				\key{مشاهده‌ی محلی}
+				\begin{itemize}
+					\item موقعیت و پوشش خود عامل
+					\item وضعیت خودروی میزبان (برای پرنده)
+					\item شناسایی جهت تراکم کاربران در اطراف
+					\item شناسه‌ی عامل برای تمایز رفتار
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.49\textwidth}
+				\key{پاداش هر عامل}
+				\begin{itemize}
+					\item سهم واقعی همان عامل در پوشش تیم
+					\item پوشش کلی و موفقیت تیم
+					\item جریمه برای هم‌پوشانی زیاد با سایر عامل‌ها
+				\end{itemize}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{منتقد مرکزی و مقایسه‌ی معماری}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.46\textwidth}
+				\begin{itemize}
+					\item یک منتقد با سه خروجی: ارزش تیم، ارزش خودروها و ارزش پرنده‌ها
+					\item دو معماری مقایسه شدند: \en{Deep Sets} در برابر \en{Attention}
+					\item هدف: پیش‌بینی دقیق‌تر ارزش هر نوع عامل
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.50\textwidth}\small
+				\begin{tabular}{>{\bfseries\color{Teal}}p{.22\textwidth}p{.20\textwidth}p{.20\textwidth}}
+					\toprule
+					سر & \en{Deep Sets} & \en{Attention} \\\midrule
+					تیم & $0.069$ & $0.110$ \\
+					خودرو & $0.150$ & $0.293$ \\
+					پرنده & $0.100$ & $0.257$ \\
+					\bottomrule
+				\end{tabular}
+				\vspace{0.25cm}
+				\accentbox{\small عدد بزرگ‌تر یعنی پیش‌بینی دقیق‌تر؛ منتقد توجهی در هر سه بخش برتر است}
+			\end{column}
+		\end{columns}
+		\sourcefoot{فصل چهارم گزارش، ابزار \en{offline\_critic\_eval.py}}
+	\end{frame}
+	
+	\begin{frame}{چرخه‌ی آموزش}
+		\centering
+		\begin{tikzpicture}[>=Latex,node distance=5mm,
+			box/.style={draw=Navy,rounded corners=3pt,minimum width=4.0cm,minimum height=.66cm,align=center,fill=white,font=\small},
+			arr/.style={->,thick,Teal}]
+			\node[box] (o) {مشاهده‌های محلی};
+			\node[box,below=of o] (a) {تصمیم خودروها و پرنده‌ها};
+			\node[box,below=of a] (s) {اعمال هم‌زمان کنش‌ها در محیط};
+			\node[box,below=of s] (r) {محاسبه‌ی پوشش و پاداش};
+			\node[box,below=of r,fill=SoftTeal] (u) {به‌روزرسانی سیاست با \en{PPO}};
+			\draw[arr] (o)--(a); \draw[arr] (a)--(s); \draw[arr] (s)--(r); \draw[arr] (r)--(u);
+		\end{tikzpicture}
+		\vspace{0.35cm}\muted{دو نوع بازیگر جداگانه؛ یک منتقد مرکزی مشترک در آموزش}
+	\end{frame}
+	
+	% ================= ارزیابی =================
+	\section{ارزیابی}
+	
+	\begin{frame}{پروتکل ارزیابی}
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.47\textwidth}
+				\begin{itemize}
+					\item ۱۰۰۰ کاربر در هر اپیزود
+					\item حداکثر ۱۰۰ گام در هر اپیزود
+					\item حداکثر ۲۰۰۰ اپیزود آموزش
+					\item اعتبارسنجی هر ۱۰۰ اپیزود
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.47\textwidth}
+				\begin{itemize}
+					\item مجموعه‌ی ثابت برای اعتبارسنجی حین آموزش
+					\item ۱۰۰ توزیع کاملاً ندیده برای آزمون نهایی
+					\item سه بار تکرار آموزش عمومی برای اطمینان از نتیجه
+					\item بررسی مقیاس از دو تا هفت زوج ایستگاه
+				\end{itemize}
+			\end{column}
+		\end{columns}
+		\vspace{0.3cm}
+		\accentbox{\centering معیار اصلی: پوشش یکتای واقعی روی توزیع‌های کاملاً ندیده}
+	\end{frame}
+	
+	\begin{frame}{روند آموزش}
+		\centering
+		\includegraphics[width=.82\textwidth,height=.66\textheight,keepaspectratio]{ch4_training_reward.pdf}
+		\par\vspace{0.12cm}{\scriptsize\color{Muted}میانگین متحرک پاداش در سه بار اجرای آموزش عمومی}
+		\sourcefoot{فصل چهارم گزارش}
+	\end{frame}
+	
+	\begin{frame}{تعمیم‌پذیری: مدل ثابت در برابر مدل عمومی}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.62\textwidth}\centering
+				\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{ch4_generalization.pdf}
+			\end{column}
+			\begin{column}{0.34\textwidth}
+				\begin{itemize}
+					\item مدلی که فقط روی یک توزیع ثابت آموزش دید: پوشش حدود $87\%$
+					\item مدلی که روی توزیع‌های متنوع آموزش دید: پوشش حدود $89\%$
+					\item آموزش با تنوع بیشتر، تعمیم بهتری به موقعیت‌های تازه دارد
+				\end{itemize}
+			\end{column}
+		\end{columns}
+		\sourcefoot{فصل چهارم گزارش، ارزیابی روی ۱۰۰ توزیع ندیده}
+	\end{frame}
+	
+	\begin{frame}{مقیاس‌پذیری: تعداد زوج لازم برای هر سطح پوشش}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.61\textwidth}\centering
+				\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{ch4_scalability.pdf}
+			\end{column}
+			\begin{column}{0.35\textwidth}
+				\begin{itemize}
+					\item ۶ زوج برای پوشش میانگین بالای $90\%$ کافی است
+					\item ۷ زوج برای پوشش میانگین بالای $95\%$ لازم است
+					\item با ۷ زوج، این دو هدف تقریباً همیشه برآورده می‌شود
+					\item هدف $99\%$ در این بازه به دست نیامد
+				\end{itemize}
+			\end{column}
+		\end{columns}
+		\sourcefoot{فصل چهارم گزارش، ۱۰۰ توزیع مستقل برای هر مقیاس}
+	\end{frame}
+	
+	\begin{frame}{زمان تصمیم‌گیری}
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.55\textwidth}
+				\begin{itemize}
+					\item زمان‌سنجی برای تصمیم هم‌زمان ده عامل
+					\item اجرا روی یک پردازنده‌ی معمولی، بدون نیاز به سخت‌افزار خاص
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.40\textwidth}
+				\accentbox{\centering میانگین زمان تصمیم: کمتر از ۶ میلی‌ثانیه}
+			\end{column}
+		\end{columns}
+		\sourcefoot{فصل چهارم گزارش}
+	\end{frame}
+	
+	\begin{frame}{نمای شبیه‌ساز}
+		\centering
+		\includegraphics[width=.88\textwidth,height=.72\textheight,keepaspectratio]{pygame.png}
+		\par\vspace{0.1cm}{\scriptsize\color{Muted}گراف جاده، کاربران، ایستگاه‌ها و وضعیت پوشش در محیط شبیه‌سازی}
+	\end{frame}
+	
+	% ================= جمع‌بندی =================
+	\section{جمع‌بندی}
+	
+	\begin{frame}{جمع‌بندی}
+		\begin{itemize}
+			\item مدل‌سازی جایابی هماهنگ ایستگاه‌های خودرویی و پرنده
+			\item صورت‌بندی مسئله به‌صورت یادگیری تقویتی چندعامله
+			\item آموزش متمرکز و اجرای غیرمتمرکز برای عملی بودن راه‌حل
+			\item بهینه‌سازی سیاست با الگوریتم \en{PPO}
+			\item سنجش تعمیم روی توزیع‌های کاملاً ندیده
+			\item پوشش میانگین $90\%$ با ۶ زوج و $95\%$ با ۷ زوج
+		\end{itemize}
+		\vspace{0.3cm}
+		\accentbox{\centering نتیجه‌ی اصلی: امکان‌پذیری کنترل جایابی هماهنگ با یادگیری تقویتی}
+	\end{frame}
+	
+	\begin{frame}{محدودیت‌ها و ادامه‌ی کار}
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.48\textwidth}
+				\key{محدودیت‌ها}
+				\begin{itemize}
+					\item پوشش به‌صورت هندسی و ساده‌شده مدل شده است
+					\item مدل کامل کانال رادیویی و تداخل در نظر گرفته نشده
+					\item مصرف انرژی و حرکت واقعی پرواز بررسی نشده است
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\key{ادامه‌ی کار}
+				\begin{itemize}
+					\item مدل رادیویی دقیق‌تر
+					\item حرکت و ارتفاع پیوسته برای پرنده‌ها
+					\item بررسی مقیاس‌های بزرگ‌تر (هشت و نه زوج)
+				\end{itemize}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}[plain]
+		\centering\vfill
+		{\Huge\bfseries\color{Navy}پرسش و پاسخ}\par\vspace{0.45cm}
+		{\large\color{Teal}سپاس از توجه شما}
+		\vfill\color{Teal}\rule{.55\textwidth}{2.2pt}
+	\end{frame}
+	
+\end{document}
