@@ -34,7 +34,8 @@ their commits are already part of this repository's Git history.
   uncommitted edits. The 8.3 GB `gym/` environment and `python312/` runtime are
   intentionally not copied.
 - Included: Python source, sample map, final result plots and JSON, training
-  progress CSV, and three selected final checkpoints.
+  progress CSV, a coverage demo animation (`coverage_demo.mp4`), and three
+  selected final checkpoints.
 - Excluded: raw TensorBoard event files, 36 duplicate intermediate checkpoints,
   intermediate animation frames in `result/`, caches, and environments.
 - Final test summary in `results/test_results.json`: average coverage 0.314

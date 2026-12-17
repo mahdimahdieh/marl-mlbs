@@ -4,7 +4,8 @@ Earlier coverage-PPO study preserved for reference. See `../README.md` for
 provenance and exclusions.
 
 - `source/` — selected Python source and sample map.
-- `results/` — final plots/JSON and training progress CSV.
+- `results/` — final plots/JSON, training progress CSV, and a coverage demo
+  animation (`coverage_demo.mp4`).
 - `checkpoints/` — selected final model archives:
   - `ppo_coverage_model_20251206_211705.zip`
   - `ppo_coverage_model_20251206_205123.zip`
